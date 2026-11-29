@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import {CalendarIcon, ExternalLink, Github, Tag} from "lucide-react";
+import {CalendarIcon, ExternalLink, Github, Globe, Tag} from "lucide-react";
 import {useEffect, useState} from "react";
 import {Skeleton} from "@/components/ui/skeleton";
 import {Modal} from "@/components/ui/modal";
@@ -57,15 +57,18 @@ export function ProjectModal({projectId, onClose, lang, t}: ProjectModalProps) {
             setProject(null);
             return;
         }
+        let stale = false;
         setLoading(true);
         setProject(null);
         setImgLoaded(false);
         fetch(`/api/projects/${projectId}?lang=${lang}`)
             .then(r => r.ok ? r.json() : null)
             .then(data => {
+                if (stale) return;
                 setProject(data);
                 setLoading(false);
             });
+        return () => { stale = true; };
     }, [projectId, lang]);
 
     return (
@@ -76,14 +79,23 @@ export function ProjectModal({projectId, onClose, lang, t}: ProjectModalProps) {
                 <div className="flex flex-col sm:flex-row">
                     {/* Image */}
                     <div className="relative w-full sm:w-[45%] shrink-0 aspect-video sm:aspect-auto sm:min-h-[320px] bg-muted overflow-hidden rounded-t-2xl sm:rounded-tl-2xl sm:rounded-bl-2xl sm:rounded-tr-none">
+                        {project.imagePreview === "/images/projects/default.jpg" ? (
+                            // Typographic cover instead of the generic default image
+                            <div className="absolute inset-0 bg-accent flex items-end p-6">
+                                <span aria-hidden className="text-3xl font-semibold leading-tight tracking-[-0.02em] text-accent-foreground/80">
+                                    {project.nom}
+                                </span>
+                            </div>
+                        ) : <>
                         {!imgLoaded && <Skeleton className="absolute inset-0 w-full h-full rounded-none"/>}
                         <Image
                             src={project.imagePreview}
                             alt={project.nom}
                             fill
-                            className={`object-cover transition-opacity duration-300 ${imgLoaded ? "opacity-100" : "opacity-0"}`}
+                            className={`object-cover ${project.imagePosition === "top" ? "object-top" : ""} transition-opacity duration-300 ${imgLoaded ? "opacity-100" : "opacity-0"}`}
                             onLoad={() => setImgLoaded(true)}
                         />
+                        </>}
                     </div>
 
                     {/* Content */}
@@ -124,6 +136,20 @@ export function ProjectModal({projectId, onClose, lang, t}: ProjectModalProps) {
                             >
                                 <Github className="w-4 h-4 shrink-0"/>
                                 <span className="flex-1 truncate">{project.githubLink.replace('https://', '')}</span>
+                                <ExternalLink className="w-3.5 h-3.5 shrink-0 text-muted-foreground"/>
+                            </a>
+                        )}
+
+                        {/* Website */}
+                        {project.websiteLink && (
+                            <a
+                                href={project.websiteLink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-2.5 w-full rounded-lg border border-border/70 bg-muted/60 hover:bg-muted px-4 py-2.5 text-sm font-medium text-foreground hover:text-primary transition-colors"
+                            >
+                                <Globe className="w-4 h-4 shrink-0"/>
+                                <span className="flex-1 truncate">{project.websiteLink.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
                                 <ExternalLink className="w-3.5 h-3.5 shrink-0 text-muted-foreground"/>
                             </a>
                         )}

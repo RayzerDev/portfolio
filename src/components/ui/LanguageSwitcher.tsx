@@ -11,13 +11,13 @@ export function LanguageSwitcher() {
     const {lang, setLang} = useLanguage();
 
     return (
-        <div className="flex items-center gap-0.5 bg-muted rounded-full p-0.5">
+        <div className="flex items-center gap-0.5 bg-muted rounded-md p-0.5">
             {LANGS.map(({code, label, aria}) => (
                 <button
                     key={code}
                     onClick={() => setLang(code)}
                     aria-label={aria}
-                    className={`px-2.5 py-1 rounded-full text-xs font-semibold tracking-wide transition-all duration-200 ${
+                    className={`px-2 py-1 rounded text-xs font-semibold tracking-wide transition-all duration-200 ${
                         lang === code
                             ? "bg-background text-foreground shadow-sm"
                             : "text-muted-foreground hover:text-foreground"

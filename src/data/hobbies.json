@@ -28,9 +28,10 @@
     "nom": "Informatique",
     "nom_en": "Tech",
     "icon": "Code",
-    "description": "J'ai des projets de développement pendant mon temps libre. Je m'intéresse également au Hardware : je monte mes propres ordinateurs.",
+    "description": "J'ai des projets de développement pendant mon temps libre. Je m'intéresse également au matériel informatique : je monte mes propres ordinateurs.",
     "description_en": "I work on development projects in my free time. I also dabble in hardware — I built my own PCs."
-  },{
+  },
+  {
     "id": "5",
     "nom": "Airsoft",
     "nom_en": "Airsoft",

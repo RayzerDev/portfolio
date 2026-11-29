@@ -40,7 +40,7 @@ export function ModeToggle() {
             onClick={handleClick}
             aria-label={`Switch to ${LABELS[next]} theme`}
             title={`Switch to ${LABELS[next]}`}
-            className="flex items-center justify-center w-8 h-8 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-all"
+            className="flex items-center justify-center w-8 h-8 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
         >
             <Icon size={15}/>
         </button>

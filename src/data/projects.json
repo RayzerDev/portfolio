@@ -5,7 +5,7 @@
     "imagePreview": "/images/projects/refonte_portfolio.jpg",
     "category": "Projet Personnel",
     "category_en": "Personal Project",
-    "description": "J'ai refait mon portfolio pour le rendre plus moderne, plus dynamique et plus éco-responsable. J'ai également ajouté un dark mode pour les utilisateurs qui préfèrent les couleurs sombres.",
+    "description": "J'ai refait mon portfolio pour le rendre plus moderne, plus dynamique et plus éco-responsable. J'ai également ajouté un mode sombre pour les utilisateurs qui préfèrent les couleurs sombres.",
     "description_en": "I rebuilt my portfolio to make it more modern, dynamic and eco-friendly. I also added a dark mode for users who prefer darker colors.",
     "shortDescription": "Refonte de mon portfolio pour le rendre plus moderne, plus dynamique et plus éco-responsable.",
     "shortDescription_en": "Rebuilding of my portfolio to make it more modern, dynamic and eco-friendly.",
@@ -25,7 +25,7 @@
     "category_en": "Personal Project",
     "description": "C'est un projet personnel que j'ai développé afin de montrer mes compétences, mes projets en tant que développeur.",
     "description_en": "A personal project I developed to showcase my skills and projects as a developer.",
-    "shortDescription": "Site WEB type portfolio pour montrer mes compétences et mes projets.",
+    "shortDescription": "Site web de type portfolio pour montrer mes compétences et mes projets.",
     "shortDescription_en": "Portfolio website to showcase my skills and projects.",
     "githubLink": "https://www.github.com/RayzerDev/PortfolioHTML",
     "competenceIds": [
@@ -132,9 +132,9 @@
     "imagePreview": "/images/projects/default.jpg",
     "category": "Projet Personnel",
     "category_en": "Personal Project",
-    "description": "NexTicket est un projet personnel de type HelpDesk pour gérer des tickets d'une entreprise. Il permet de créer des tickets, de les assigner à des membres d'une équipe selon les tags et de les résoudre.",
+    "description": "NexTicket est un projet personnel d'assistance pour gérer les tickets d'une entreprise. Il permet de créer des tickets, de les assigner à des membres d'une équipe selon des étiquettes et de les résoudre.",
     "description_en": "NexTicket is a personal HelpDesk project to manage company tickets. It allows creating tickets, assigning them to team members based on tags, and resolving them.",
-    "shortDescription": "Application de type HelpDesk pour gérer des tickets d'une entreprise.",
+    "shortDescription": "Application d'assistance pour gérer les tickets d'une entreprise.",
     "shortDescription_en": "HelpDesk application to manage company support tickets.",
     "githubLink": "https://github.com/RayzerDev/NexTicket",
     "competenceIds": [
@@ -171,9 +171,9 @@
     "imagePreview": "/images/projects/default.jpg",
     "category": "Projet Scolaire",
     "category_en": "School Project",
-    "description": "Ce projet est en complément du projet TicketMain. C'est une application permettant de gérer les billets achetés et de générer un QRCode unique pour le contrôle d'accès.",
+    "description": "Ce projet est en complément du projet TicketMain. C'est une application permettant de gérer les billets achetés et de générer un QR code unique pour le contrôle d'accès.",
     "description_en": "A companion app to the TicketMain project. It manages purchased tickets, generates a unique QR code per ticket for access control, and allows scanning QR codes to verify ticket authenticity.",
-    "shortDescription": "Gestion des billets achetés, et contrôle d'accès avec QRCode.",
+    "shortDescription": "Gestion des billets achetés, et contrôle d'accès avec QR code.",
     "shortDescription_en": "Purchased ticket management and QR code access control.",
     "githubLink": "https://github.com/RayzerDev/TicketMainMobile",
     "competenceIds": [
@@ -187,11 +187,11 @@
   },
   {
     "id": "11",
-    "nom": "DriveHub (frontend)",
+    "nom": "DriveHub (interface web)",
     "imagePreview": "/images/projects/drivehub.png",
     "category": "Projet Scolaire",
     "category_en": "School Project",
-    "description": "Nous avons fait ce projet en groupe de 5 en suivant la méthode agile (Scrum Master et Product Owner). Le but était de reprendre l'API d'un autre groupe et de prioriser les tickets dans les prochains sprints.",
+    "description": "Nous avons fait ce projet en groupe de 5 en suivant la méthode agile (Scrum Master et Product Owner). Le but était de reprendre l'API d'un autre groupe et de prioriser les tâches des itérations suivantes.",
     "description_en": "We built this project in a team of 5 using the Agile method. The goal was to consume another team API, receive their feedback, and prioritize tasks for upcoming 90-minute sprints.",
     "shortDescription": "Réseau social sur les voitures.",
     "shortDescription_en": "Car-themed social network.",
@@ -207,7 +207,7 @@
   },
   {
     "id": "12",
-    "nom": "Tripfolio (backend)",
+    "nom": "Tripfolio (API)",
     "imagePreview": "/images/projects/default.jpg",
     "category": "Projet Scolaire",
     "category_en": "School Project",
@@ -268,13 +268,14 @@
     ],
     "nom_en": "RayTracer V2",
     "date": "11/2025"
-  },{
-    "id":"15",
+  },
+  {
+    "id": "15",
     "nom": "BlockChain - Transport sanitaire",
     "imagePreview": "/images/projects/default.jpg",
     "category": "Projet Scolaire",
     "category_en": "School Project",
-    "description": "Ce projet a été réalisé seul dans le cadre d'un cours sur la blockchain. L'objectif était de développer une application de suivi de transport sanitaire utilisant la technologie smart contract pour garantir la traçabilité et la sécurité des données.",
+    "description": "Ce projet a été réalisé seul dans le cadre d'un cours sur la blockchain. L'objectif était de développer une application de suivi de transport sanitaire utilisant des contrats intelligents pour garantir la traçabilité et la sécurité des données.",
     "description_en": "This project was completed solo as part of a blockchain course. The goal was to develop a healthcare transport tracking application using blockchain technology to ensure data traceability and security.",
     "shortDescription": "Application de suivi de transport sanitaire utilisant la blockchain.",
     "shortDescription_en": "Healthcare transport tracking application using blockchain.",
@@ -285,5 +286,118 @@
     ],
     "nom_en": "Blockchain - Healthcare Transport",
     "date": "03/2026"
+  },
+  {
+    "id": "16",
+    "nom": "LK Booth",
+    "nom_en": "LK Booth",
+    "imagePreview": "/images/projects/lkbooth.webp",
+    "imagePosition": "top",
+    "category": "Entrepreneuriat",
+    "category_en": "Entrepreneurship",
+    "description": "LK Booth est mon auto-entreprise de location de photobooth, lancée en septembre 2026 dans le Nord et le Pas-de-Calais (mariages, anniversaires, soirées d'entreprise). J'ai tout réalisé moi-même : la fabrication de la borne en bois (écran tactile, reflex Canon, flash de studio, imprimante thermique DNP), le site vitrine avec réservation et paiement de l'acompte en ligne, le studio de personnalisation des cadres (prénoms, date, logo) et la remontée automatique des photos dans une galerie en ligne, accessible par QR code pendant et après l'événement.",
+    "description_en": "LK Booth is my photo booth rental business, launched in September 2026 across northern France (weddings, birthdays, corporate events). I built everything myself: the wooden booth (touchscreen, Canon DSLR, studio flash, DNP thermal printer), the website with online booking and deposit payment, the frame customization studio (names, date, logo), and the automatic upload of photos to an online gallery, reachable by QR code during and after the event.",
+    "shortDescription": "Mon entreprise de photobooth : borne fabriquée à la main, site de réservation et galerie photo en ligne.",
+    "shortDescription_en": "My photo booth business: handmade booth, booking website and online photo gallery.",
+    "websiteLink": "https://lkbooth.fr/",
+    "competenceIds": [
+      "33",
+      "23",
+      "25"
+    ],
+    "date": "09/2026"
+  },
+  {
+    "id": "17",
+    "nom": "ChtiFaceBouc",
+    "nom_en": "ChtiFaceBouc",
+    "category": "Projet Scolaire",
+    "category_en": "School Project",
+    "imagePreview": "/images/projects/default.jpg",
+    "description": "Mini réseau social multiplateforme (Android, Web, Windows) développé seul avec Flutter et Firebase. Authentification par e-mail, Google et téléphone (code par SMS), profils avec avatar et bannière, publications avec texte et image, commentaires et mentions « J'aime » avec notifications. Les données sont stockées dans Firestore et les images dans Firebase Storage, avec une interface à effet de verre translucide.",
+    "description_en": "A cross-platform mini social network (Android, Web, Windows) built solo with Flutter and Firebase. Email, Google and phone (OTP) sign-in, profiles with avatar and banner, text and image posts, comments and likes with notifications. Data lives in Firestore and images in Firebase Storage, with a liquid glass interface.",
+    "shortDescription": "Mini réseau social multiplateforme en Flutter et Firebase.",
+    "shortDescription_en": "Cross-platform mini social network built with Flutter and Firebase.",
+    "githubLink": "https://github.com/RayzerDev/ChtiFaceBouc",
+    "competenceIds": [],
+    "date": "09/2026"
+  },
+  {
+    "id": "18",
+    "nom": "Burger Quiz",
+    "nom_en": "Burger Quiz",
+    "category": "Projet Scolaire",
+    "category_en": "School Project",
+    "imagePreview": "/images/projects/default.jpg",
+    "description": "Projet de SAE en groupe de 5 : faire évoluer une application Django qui permet aux enseignants d'animer une partie de Burger Quiz avec leurs étudiants. Nous avons restructuré le code existant et ajouté la gestion d'un nombre variable d'équipes, les cheesebuzzers et le décompte des Miams, avec un suivi de la qualité du code sous SonarQube.",
+    "description_en": "A team project (5 students): evolving a Django app that lets teachers run a Burger Quiz game with their students. We refactored the existing code and added a variable number of teams, cheesebuzzers and Miam scoring, with code quality tracked in SonarQube.",
+    "shortDescription": "Application Django pour animer un Burger Quiz en cours.",
+    "shortDescription_en": "Django app to run a Burger Quiz game in class.",
+    "githubLink": "https://github.com/RayzerDev/BurgerQuiz",
+    "competenceIds": [
+      "13",
+      "6",
+      "3",
+      "4",
+      "37"
+    ],
+    "date": "07/2025"
+  },
+  {
+    "id": "19",
+    "nom": "Tripfolio (recommandation)",
+    "nom_en": "Tripfolio (recommendation)",
+    "category": "Projet Scolaire",
+    "category_en": "School Project",
+    "imagePreview": "/images/projects/default.jpg",
+    "description": "Système de recommandation du réseau social Tripfolio, réalisé en groupe de 5. Cette API Flask propose des recommandations d'amis et de publications à partir d'un graphe Neo4j, mis à jour régulièrement depuis les données MongoDB, et se déploie avec Docker et Nomad.",
+    "description_en": "The recommendation system of the Tripfolio social network, built in a team of 5. This Flask API suggests friends and posts from a Neo4j graph that is regularly synced from MongoDB data, and is deployed with Docker and Nomad.",
+    "shortDescription": "API de recommandation d'amis et de publications avec Neo4j.",
+    "shortDescription_en": "Friend and post recommendation API with Neo4j.",
+    "githubLink": "https://github.com/RayzerDev/Tripfolio-Recommandation",
+    "competenceIds": [
+      "13",
+      "36",
+      "35",
+      "37",
+      "38"
+    ],
+    "date": "05/2025"
+  },
+  {
+    "id": "20",
+    "nom": "O'De France",
+    "nom_en": "O'De France",
+    "category": "Projet Scolaire",
+    "category_en": "School Project",
+    "imagePreview": "/images/projects/default.jpg",
+    "description": "Projet de SAE en groupe de 4 : une application de bureau JavaFX pour l'entreprise O'De France (gestion des clients et des stocks). J'étais chef de projet : mise en place du dépôt Git et de Gradle, tests unitaires JUnit, écrans d'accueil et clients, et correction de la gestion des stocks.",
+    "description_en": "A team project (4 students): a JavaFX desktop app for the company O'De France (customer and stock management). I was the project lead: Git and Gradle setup, JUnit tests, home and customer screens, and fixes to stock management.",
+    "shortDescription": "Application JavaFX de gestion, en tant que chef de projet.",
+    "shortDescription_en": "JavaFX management app, as project lead.",
+    "githubLink": "https://github.com/RayzerDev/ODeFrance",
+    "competenceIds": [
+      "12",
+      "28"
+    ],
+    "date": "06/2023"
+  },
+  {
+    "id": "21",
+    "nom": "Live Musics",
+    "nom_en": "Live Musics",
+    "category": "Projet Scolaire",
+    "category_en": "School Project",
+    "imagePreview": "/images/projects/default.jpg",
+    "description": "Projet de groupe en BUT Informatique : imaginer une entreprise de concerts en salle et diffusés en ligne. Nous avons créé le logo et la charte graphique sur Figma, l'analyse concurrentielle, les personas, la matrice FFOM, puis un site statique adapté au mobile en HTML et CSS (Flexbox et Grid).",
+    "description_en": "A BUT team project: imagining a company offering live and streamed concerts. We designed the logo and brand guidelines in Figma, did the competitive analysis, personas and SWOT matrix, then built a responsive static site in HTML and CSS (Flexbox and Grid).",
+    "shortDescription": "Site vitrine d'une entreprise fictive de concerts.",
+    "shortDescription_en": "Showcase website for a fictional concert company.",
+    "githubLink": "https://github.com/RayzerDev/LiveMusics",
+    "competenceIds": [
+      "3",
+      "4"
+    ],
+    "date": "01/2023"
   }
 ]

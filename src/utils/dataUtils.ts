@@ -16,6 +16,8 @@ interface Projet {
     shortDescription_en: string;
     competenceIds: string[];
     githubLink?: string;
+    websiteLink?: string;
+    imagePosition?: string;
     date?: string;
     skills: Competence[];
 }
@@ -77,6 +79,11 @@ class DataSingleton {
         const [month, year] = dateStr.split('/').map(Number);
         if (!month || !year || isNaN(month) || isNaN(year)) return new Date(0);
         return new Date(year, month - 1);
+    }
+
+    // An empty end date means the entry is still ongoing, so it sorts first
+    private endTime(dateStr: string | undefined): number {
+        return dateStr ? this.parseDate(dateStr).getTime() : Infinity;
     }
 
     // Loads projects + skills in parallel, joins via Map (O(1)), sorts by date desc — runs once
@@ -147,7 +154,7 @@ class DataSingleton {
     public async getWorkExperiencesData(lang: Lang = 'fr'): Promise<any[]> {
         await this.load('work_experiences.json', 'workExperiences');
         const sorted = [...this.raw.workExperiences].sort(
-            (a, b) => this.parseDate(b.fin).getTime() - this.parseDate(a.fin).getTime()
+            (a, b) => this.endTime(b.fin) - this.endTime(a.fin)
         );
         if (lang === 'en') {
             return sorted.map(e => ({...e, nom: e.nom_en || e.nom, type: e.type_en || e.type}));
@@ -158,7 +165,7 @@ class DataSingleton {
     public async getDegreesData(lang: Lang = 'fr'): Promise<any[]> {
         await this.load('degrees.json', 'degrees');
         const sorted = [...this.raw.degrees].sort(
-            (a, b) => this.parseDate(b.fin).getTime() - this.parseDate(a.fin).getTime()
+            (a, b) => this.endTime(b.fin) - this.endTime(a.fin)
         );
         if (lang === 'en') {
             return sorted.map(d => ({...d, nom: d.nom_en || d.nom, type: d.type_en || d.type}));

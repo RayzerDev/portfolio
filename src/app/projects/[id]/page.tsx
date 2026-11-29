@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import {CalendarIcon, Github} from "lucide-react";
+import {CalendarIcon, Github, Globe} from "lucide-react";
 import {useEffect, useState} from "react";
 import {useTranslation} from "@/hooks/useTranslation";
 
@@ -22,8 +22,10 @@ export default function Project({params}: { params: { id: string } }) {
     const [notFound, setNotFound] = useState(false);
 
     useEffect(() => {
+        let stale = false;
         fetch(`/api/projects/${params.id}?lang=${lang}`)
             .then(r => {
+                if (stale) return null;
                 if (r.status === 404) {
                     setNotFound(true);
                     return null;
@@ -31,8 +33,9 @@ export default function Project({params}: { params: { id: string } }) {
                 return r.json();
             })
             .then(data => {
-                if (data) setProject(data);
+                if (data && !stale) setProject(data);
             });
+        return () => { stale = true; };
     }, [params.id, lang]);
 
     if (notFound) {
@@ -76,6 +79,16 @@ export default function Project({params}: { params: { id: string } }) {
                             </Link>
                         </div>
                     )}
+                    {project.websiteLink && (
+                        <div className="flex flex-col gap-2">
+                            <h2 className="text-xl font-bold text-secondary">{t("projectDetail.website")}</h2>
+                            <a href={project.websiteLink} target="_blank" rel="noopener noreferrer"
+                               className="flex items-center gap-2 text-foreground break-all">
+                                <Globe className="w-5 h-5"/>
+                                {project.websiteLink}
+                            </a>
+                        </div>
+                    )}
                     <div className="flex flex-col gap-2">
                         <h2 className="text-xl font-bold text-secondary">{t("projectDetail.technologies")}</h2>
                         <div className="flex flex-wrap gap-2">
@@ -85,7 +98,7 @@ export default function Project({params}: { params: { id: string } }) {
                             ))}
                         </div>
                     </div>
-                    <Link href="/projects" className="mt-4 text-primary-foreground hover:underline">
+                    <Link href="/#projects" className="mt-4 text-primary-foreground hover:underline">
                         {t("projectDetail.backToProjects")}
                     </Link>
                 </div>

@@ -1,43 +1,61 @@
-﻿{
+{
   "nav": {
     "home": "Home",
+    "journey": "Journey",
     "skills": "Skills",
     "projects": "Projects",
     "contact": "Contact"
   },
   "home": {
-    "description": "First-year engineering student in computer science at IMT Nord Europe, on a work-study program. Discover my background, skills, and projects.",
     "workExperiences": "Experience",
     "degrees": "Education",
     "passions": "Hobbies",
-    "present": "In progress"
+    "present": "In progress",
+    "ctaProjects": "See my projects",
+    "intro": "Computer science engineering student building complete web applications, from the API to the interface.",
+    "now": {
+      "work": "Software developer at Lenrek Informatique",
+      "school": "Engineering degree at IMT Nord Europe, 2025–2028",
+      "business": "Founder of LK Booth",
+      "workLabel": "Work-study",
+      "schoolLabel": "Education",
+      "businessLabel": "Business"
+    },
+    "ctaCv": "Download my resume",
+    "journey": "Journey"
   },
   "skills": {
     "title": "Skills",
-    "subtitle": "The technologies and tools I use on a daily basis."
+    "subtitle": "The languages, frameworks and tools I work with."
   },
   "projects": {
-    "title": "My Projects",
-    "subtitle": "A selection of personal and academic projects.",
-    "seeProject": "See project"
+    "title": "Projects",
+    "subtitle": "A selection of personal, school and business projects.",
+    "seeProject": "See project",
+    "all": "All",
+    "showMore": "Show more projects"
   },
   "projectDetail": {
     "notFound": "Project not found",
     "description": "Description",
     "githubRepo": "GitHub Repository",
     "technologies": "Technologies used",
-    "backToProjects": "← Back to projects"
+    "backToProjects": "← Back to projects",
+    "website": "Website"
   },
   "contact": {
-    "title": "Contact me",
-    "subtitle": "Feel free to reach out for any request or collaboration.",
+    "title": "Contact",
+    "subtitle": "For a work-study, an internship or a project.",
     "emailLabel": "Email",
     "linkedinLabel": "LinkedIn",
     "githubLabel": "GitHub",
     "locationLabel": "Location",
     "cvTitle": "Download my resume",
-    "cvSubtitle": "Click the button below to download my resume in PDF format.",
+    "cvSubtitle": "A designed version, and a plain-text ATS version for applicant tracking systems.",
     "cvButton": "Download Resume",
-    "cvGenerating": "Generating…"
+    "cvGenerating": "Generating…",
+    "cvAtsButton": "ATS version",
+    "cvAtsHint": "Plain single-column CV that applicant tracking systems can read.",
+    "cvLabel": "Resume"
   }
 }

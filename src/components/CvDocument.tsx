@@ -2,7 +2,7 @@ import React from 'react';
 import {Circle, Document, Image, Line, Link, Page, Path, Rect, StyleSheet, Svg, Text, View} from '@react-pdf/renderer';
 
 // ── Types ────────────────────────────────────────────────────────────────────
-interface WorkExperience {
+export interface WorkExperience {
     id: string;
     nom: string;
     type: string;
@@ -12,7 +12,7 @@ interface WorkExperience {
     fin: string;
 }
 
-interface Degree {
+export interface Degree {
     id: string;
     nom: string;
     type: string;
@@ -22,23 +22,24 @@ interface Degree {
     fin: string;
 }
 
-interface Hobby {
+export interface Hobby {
     id: string;
     nom: string;
     description: string;
 }
 
-interface Project {
+export interface Project {
     id: string;
     nom: string;
     shortDescription: string;
+    description?: string;
     category: string;
     githubLink?: string;
     date?: string;
     skills?: { id: string; nom: string }[];
 }
 
-interface GroupedSkills {
+export interface GroupedSkills {
     [category: string]: { id: string; nom: string; image: string }[];
 }
 
@@ -119,16 +120,18 @@ const s = StyleSheet.create({
     page: {flexDirection: 'row', backgroundColor: C.bg, fontFamily: 'Helvetica'},
 
     // ── Sidebar ───────────────────────────────────────────────────────────
-    sidebar: {width: '32%', backgroundColor: C.cardDark, paddingBottom: 16, minHeight: '100%'},
+    // No minHeight: the row layout already stretches both columns to the page height,
+    // and minHeight + padding could push the layout onto a blank second page
+    sidebar: {width: '32%', backgroundColor: C.cardDark, paddingBottom: 12},
     sideHeader: {
         backgroundColor: C.accent,
-        paddingTop: 20, paddingBottom: 15, paddingHorizontal: 16,
+        paddingTop: 16, paddingBottom: 12, paddingHorizontal: 16,
         alignItems: 'center', marginBottom: 12,
     },
-    avatar: {width: 80, height: 80, borderRadius: 40, marginBottom: 10, borderWidth: 2, borderColor: C.white},
+    avatar: {width: 72, height: 72, borderRadius: 36, marginBottom: 8, borderWidth: 2, borderColor: C.white},
     avatarPlaceholder: {
-        width: 80, height: 80, borderRadius: 40, backgroundColor: C.card,
-        alignItems: 'center', justifyContent: 'center', marginBottom: 10,
+        width: 72, height: 72, borderRadius: 36, backgroundColor: C.card,
+        alignItems: 'center', justifyContent: 'center', marginBottom: 8,
         borderWidth: 2, borderColor: C.white,
     },
     avatarInitials: {fontSize: 24, fontFamily: 'Helvetica-Bold', color: C.accentXL},
@@ -187,7 +190,7 @@ const s = StyleSheet.create({
     // ── Main ──────────────────────────────────────────────────────────────
     main: {
         width: '68%', paddingTop: 18, paddingBottom: 14, paddingHorizontal: 16,
-        backgroundColor: C.bg, minHeight: '100%',
+        backgroundColor: C.bg,
     },
     mainHeader: {marginBottom: 10},
     mainName: {fontSize: 22, fontFamily: 'Helvetica-Bold', color: C.fg, marginBottom: 2},
@@ -212,10 +215,11 @@ const s = StyleSheet.create({
         fontSize: 7, color: C.white, fontFamily: 'Helvetica-Bold',
         backgroundColor: C.accent, paddingVertical: 2, paddingHorizontal: 5, borderRadius: 3,
     },
-    cardSub: {fontSize: 7.5, color: C.fgMut, marginBottom: 2},
+    cardMeta: {flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'},
+    cardSub: {fontSize: 7.5, color: C.fgMut, flex: 1, paddingRight: 6},
     badge: {
         backgroundColor: C.card, paddingVertical: 2.5, paddingHorizontal: 6,
-        borderRadius: 10, alignSelf: 'flex-start', borderWidth: 1, borderColor: C.border,
+        borderRadius: 10, borderWidth: 1, borderColor: C.border,
     },
     badgeText: {fontSize: 6.5, color: C.accentL, fontFamily: 'Helvetica-Bold'},
 
@@ -267,7 +271,7 @@ function fmtDate(d: string, lang: 'fr' | 'en') {
     return d;
 }
 
-const SKIP_FR = ['Outils', 'OS', 'Serveur applications'];
+const SKIP_FR = ['Outils', 'OS', "Serveurs d'applications"];
 const SKIP_EN = ['Tools', 'OS', 'Application Servers'];
 
 // ── Composant principal ───────────────────────────────────────────────────────
@@ -281,16 +285,16 @@ const CvDocument: React.FC<CvDocumentProps> = ({
 
     const L = lang === 'fr' ? {
         job: 'Développeur Logiciel',
-        tagline: 'Étudiant ingénieur en informatique à IMT Nord Europe, en alternance chez Lenrek Informatique.',
+        tagline: 'Étudiant ingénieur en informatique à IMT Nord Europe, en alternance chez Lenrek Informatique, et fondateur de LK Booth.',
         exp: 'Expériences Professionnelles', edu: 'Formation',
         proj: 'Projets', perso: 'Personnels', school: 'Scolaires',
-        skills: 'Compétences', hobbies: "Centres d'Intérêt", lieu: 'Lieu',
+        skills: 'Compétences', hobbies: "Centres d'Intérêt", lieu: 'Lieu', present: "Aujourd'hui",
     } : {
         job: 'Software Developer',
-        tagline: 'Engineering student in computer science at IMT Nord Europe, on a work-study at Lenrek Informatique.',
+        tagline: 'Engineering student in computer science at IMT Nord Europe, on a work-study at Lenrek Informatique, and founder of LK Booth.',
         exp: 'Work Experiences', edu: 'Education',
         proj: 'Projects', perso: 'Personal', school: 'School',
-        skills: 'Skills', hobbies: 'Hobbies', lieu: 'Location',
+        skills: 'Skills', hobbies: 'Hobbies', lieu: 'Location', present: 'Present',
     };
 
     const displayTagline = customDescription || L.tagline;
@@ -313,7 +317,8 @@ const CvDocument: React.FC<CvDocumentProps> = ({
 
     return (
         <Document title="CV - Louis Karamucki" author="Louis Karamucki">
-            <Page size="A4" style={s.page}>
+            {/* wrap={false}: the CV is designed for exactly one page, never spill onto a second one */}
+            <Page size="A4" style={s.page} wrap={false}>
 
                 {/* ═══════ SIDEBAR ═══════ */}
                 <View style={s.sidebar}>
@@ -412,10 +417,12 @@ const CvDocument: React.FC<CvDocumentProps> = ({
                                     <View style={s.cardHeader}>
                                         <Text style={s.cardTitle}>{e.nom}</Text>
                                         <Text
-                                            style={s.cardDate}>{fmtDate(e.debut, lang)} – {fmtDate(e.fin, lang)}</Text>
+                                            style={s.cardDate}>{fmtDate(e.debut, lang)} – {fmtDate(e.fin, lang) || L.present}</Text>
                                     </View>
-                                    <Text style={s.cardSub}>{e.entreprise} · {e.ville}</Text>
-                                    <View style={s.badge}><Text style={s.badgeText}>{e.type}</Text></View>
+                                    <View style={s.cardMeta}>
+                                        <Text style={s.cardSub}>{e.entreprise} · {e.ville}</Text>
+                                        <View style={s.badge}><Text style={s.badgeText}>{e.type}</Text></View>
+                                    </View>
                                 </View>
                             </View>
                         ))}
@@ -435,8 +442,10 @@ const CvDocument: React.FC<CvDocumentProps> = ({
                                         <Text
                                             style={s.cardDate}>{fmtDate(d.debut, lang)} – {fmtDate(d.fin, lang)}</Text>
                                     </View>
-                                    <Text style={s.cardSub}>{d.ecole} · {d.ville}</Text>
-                                    <View style={s.badge}><Text style={s.badgeText}>{d.type}</Text></View>
+                                    <View style={s.cardMeta}>
+                                        <Text style={s.cardSub}>{d.ecole} · {d.ville}</Text>
+                                        <View style={s.badge}><Text style={s.badgeText}>{d.type}</Text></View>
+                                    </View>
                                 </View>
                             </View>
                         ))}
