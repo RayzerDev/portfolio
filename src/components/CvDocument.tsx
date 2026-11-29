@@ -277,7 +277,7 @@ function fmtDate(d: string, lang: 'fr' | 'en') {
 }
 
 const SKIP_FR = ['Outils', 'OS', 'Serveur applications', 'Langues'];
-const SKIP_EN = ['Tools', 'OS', 'Application Servers', 'Languages'];
+const SKIP_EN = ['Tools', 'OS', 'Application Servers'];
 
 // ── Composant principal ───────────────────────────────────────────────────────
 const CvDocument: React.FC<CvDocumentProps> = ({
