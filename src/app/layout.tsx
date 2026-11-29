@@ -10,9 +10,8 @@ import {Header} from "@/components/Header";
 const inter = Inter({subsets: ["latin"]});
 
 export const metadata: Metadata = {
-    title: "Portfolio de RayzerDev",
-    description: "Portfolio de RayzerDev"
-    ,
+    title: "Louis Karamucki · Développeur logiciel & fondateur de LK Booth",
+    description: "Portfolio de Louis Karamucki (RayzerDev) : étudiant ingénieur en informatique à l'IMT Nord Europe en alternance, et fondateur de LK Booth, location de photobooth dans le Nord et le Pas-de-Calais.",
 };
 
 export default function RootLayout({

@@ -49,5 +49,20 @@
       "43",
       "44"
     ]
+  },
+  {
+    "id": "4",
+    "nom": "Fondateur",
+    "nom_en": "Founder",
+    "type": "Auto-entrepreneur",
+    "type_en": "Self-employed",
+    "entreprise": "LK Booth",
+    "ville": "Drocourt",
+    "debut": "09/26",
+    "fin": "",
+    "lien": "https://lkbooth.fr/",
+    "competences": [],
+    "description": "Construction de la borne (choix des composants, paramétrage, télémétrie), galerie photo en direct accessible par QR code et déploiement à moindre coût, pour 5 $ par mois.",
+    "description_en": "Built the booth (component selection, setup, telemetry), with a live photo gallery reachable by QR code and a low-cost deployment at $5 per month."
   }
 ]

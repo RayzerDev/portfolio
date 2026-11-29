@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import {useParams} from "next/navigation";
-import {CalendarIcon, Github} from "lucide-react";
+import {CalendarIcon, Github, Globe} from "lucide-react";
 import {useEffect, useState} from "react";
 import {useTranslation} from "@/hooks/useTranslation";
 import {ImageLightbox, ZoomableImage} from "@/components/ui/ImageLightbox";
@@ -87,6 +87,16 @@ export default function Project() {
                                 <Github className="w-5 h-5"/>
                                 {project.githubLink}
                             </Link>
+                        </div>
+                    )}
+                    {project.websiteLink && (
+                        <div className="flex flex-col gap-2">
+                            <h2 className="text-xl font-bold text-secondary">{t("projectDetail.website")}</h2>
+                            <a href={project.websiteLink} target="_blank" rel="noopener noreferrer"
+                               className="flex items-center gap-2 text-foreground break-all">
+                                <Globe className="w-5 h-5"/>
+                                {project.websiteLink}
+                            </a>
                         </div>
                     )}
                     <div className="flex flex-col gap-2">

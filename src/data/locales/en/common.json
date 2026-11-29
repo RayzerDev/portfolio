@@ -8,7 +8,7 @@
     "contact": "Contact"
   },
   "home": {
-    "description": "Second-year engineering student in computer science at IMT Nord Europe, on a work-study program. Discover my background, skills, and projects.",
+    "description": "Second-year engineering student in computer science at IMT Nord Europe, on a work-study program, and founder of LK Booth. Discover my background, skills, and projects.",
     "workExperiences": "Experience",
     "degrees": "Education",
     "present": "In progress"
@@ -19,7 +19,7 @@
   },
   "projects": {
     "title": "My Projects",
-    "subtitle": "A selection of personal and academic projects.",
+    "subtitle": "A selection of personal, school and business projects.",
     "seeProject": "See project"
   },
   "languages": {
@@ -31,6 +31,7 @@
     "subtitle": "My passions and activities outside of software engineering."
   },
   "projectDetail": {
+    "website": "Website",
     "notFound": "Project not found",
     "description": "Description",
     "githubRepo": "GitHub Repository",

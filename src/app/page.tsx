@@ -23,6 +23,7 @@ function formatDate(dateStr: string, lang: string): string {
 }
 
 function isOngoing(dateStr: string): boolean {
+    if (!dateStr) return true; // no planned end
     const [month, year] = dateStr.split('/').map(Number);
     if (!month || !year) return false;
     const fullYear = year < 100 ? 2000 + year : year;

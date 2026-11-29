@@ -220,11 +220,12 @@ const s = StyleSheet.create({
         fontSize: 7.4, color: C.white, fontFamily: 'Helvetica-Bold',
         backgroundColor: C.accent, paddingVertical: 1.6, paddingHorizontal: 5, borderRadius: 2.5,
     },
-    cardSub: {fontSize: 8.2, color: C.fgMut, marginBottom: 1.5},
-    cardDesc: {fontSize: 7.2, color: C.fgMut, marginTop: 1, marginBottom: 2.2, lineHeight: 1.3},
+    cardMeta: {flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 1},
+    cardSub: {fontSize: 8.2, color: C.fgMut, flex: 1, paddingRight: 6},
+    cardDesc: {fontSize: 7.2, color: C.fgMut, marginTop: 1, lineHeight: 1.3},
     badge: {
         backgroundColor: C.card, paddingVertical: 1.8, paddingHorizontal: 5.5,
-        borderRadius: 8, alignSelf: 'flex-start', borderWidth: 1, borderColor: C.border,
+        borderRadius: 8, borderWidth: 1, borderColor: C.border,
     },
     badgeText: {fontSize: 6.8, color: C.accentL, fontFamily: 'Helvetica-Bold'},
 
@@ -276,7 +277,7 @@ function fmtDate(d: string, lang: 'fr' | 'en') {
     return d;
 }
 
-const SKIP_FR = ['Outils', 'OS', 'Serveur applications', 'Langues'];
+const SKIP_FR = ['Outils', 'OS', "Serveurs d'applications", 'Langues'];
 const SKIP_EN = ['Tools', 'OS', 'Application Servers'];
 
 // ── Composant principal ───────────────────────────────────────────────────────
@@ -290,18 +291,18 @@ const CvDocument: React.FC<CvDocumentProps> = ({
 
     const L = lang === 'fr' ? {
         job: 'Développeur Logiciel',
-        tagline: 'Étudiant ingénieur en informatique à IMT Nord Europe, en alternance chez Lenrek Informatique.',
+        tagline: 'Étudiant ingénieur en informatique à IMT Nord Europe, en alternance chez Lenrek Informatique, et fondateur de LK Booth.',
         exp: 'Expériences Professionnelles', edu: 'Formation',
         proj: 'Projets', perso: 'Personnels', school: 'Scolaires',
         skills: 'Compétences', hobbies: "Centres d'Intérêt", lieu: 'Lieu',
-        langues: 'Langues',
+        langues: 'Langues', present: "Aujourd'hui",
     } : {
         job: 'Software Developer',
-        tagline: 'Engineering student in computer science at IMT Nord Europe, on a work-study at Lenrek Informatique.',
+        tagline: 'Engineering student in computer science at IMT Nord Europe, on a work-study at Lenrek Informatique, and founder of LK Booth.',
         exp: 'Work Experiences', edu: 'Education',
         proj: 'Projects', perso: 'Personal', school: 'School',
         skills: 'Skills', hobbies: 'Hobbies', lieu: 'Location',
-        langues: 'Languages',
+        langues: 'Languages', present: 'Present',
     };
 
     const displayTagline = customDescription || L.tagline;
@@ -447,13 +448,15 @@ const CvDocument: React.FC<CvDocumentProps> = ({
                                     <View style={s.cardHeader}>
                                         <Text style={s.cardTitle}>{e.nom}</Text>
                                         <Text
-                                            style={s.cardDate}>{fmtDate(e.debut, lang)} – {fmtDate(e.fin, lang)}</Text>
+                                            style={s.cardDate}>{fmtDate(e.debut, lang)} – {fmtDate(e.fin, lang) || L.present}</Text>
                                     </View>
-                                    <Text style={s.cardSub}>{e.entreprise} · {e.ville}</Text>
+                                    <View style={s.cardMeta}>
+                                        <Text style={s.cardSub}>{e.entreprise} · {e.ville}</Text>
+                                        <View style={s.badge}><Text style={s.badgeText}>{e.type}</Text></View>
+                                    </View>
                                     {e.description && (
                                         <Text style={s.cardDesc}>{e.description}</Text>
                                     )}
-                                    <View style={s.badge}><Text style={s.badgeText}>{e.type}</Text></View>
                                 </View>
                             </View>
                         ))}
@@ -473,11 +476,13 @@ const CvDocument: React.FC<CvDocumentProps> = ({
                                         <Text
                                             style={s.cardDate}>{fmtDate(d.debut, lang)} – {fmtDate(d.fin, lang)}</Text>
                                     </View>
-                                    <Text style={s.cardSub}>{d.ecole} · {d.ville}</Text>
+                                    <View style={s.cardMeta}>
+                                        <Text style={s.cardSub}>{d.ecole} · {d.ville}</Text>
+                                        <View style={s.badge}><Text style={s.badgeText}>{d.type}</Text></View>
+                                    </View>
                                     {d.description && (
                                         <Text style={s.cardDesc}>{d.description}</Text>
                                     )}
-                                    <View style={s.badge}><Text style={s.badgeText}>{d.type}</Text></View>
                                 </View>
                             </View>
                         ))}

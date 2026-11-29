@@ -20,7 +20,9 @@
 ## Data
 - Write French content without anglicisms (mode sombre, publications, « J'aime », matériel, adapté au mobile…); keep only proper names and tool names. Why: the user flagged franglais.
 - Restart the production server (`next start`) after editing `src/data/*.json`. Why: `DataSingleton` caches the files in memory outside development.
-- Give every experience a `fin` date, or handle an empty one first. Why: the current home page and CVs do not display an ongoing job without an end date.
+- Leave `fin` empty for an experience with no planned end. Why: it shows "En cours"/"Present" and sorts first (home, API and CV handle it).
+- Add `websiteLink` for projects with a live site and `imagePosition: "top"` for portrait images. Why: cards, modal and detail page read these fields.
+- When undoing a design change, keep the new content. Why: restoring the old design also removed the experiences and projects the user had added.
 
 ## Git
 - Run `git fetch` and check `git log HEAD..origin/main` before starting work, committing or proposing a PR. Why: a redesign was built on an old base while `main` (prod) was already 30 commits ahead.

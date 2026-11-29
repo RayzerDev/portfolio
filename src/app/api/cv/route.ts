@@ -1,6 +1,6 @@
 import {NextRequest, NextResponse} from 'next/server';
 import type {DocumentProps} from '@react-pdf/renderer';
-import {renderToBuffer} from '@react-pdf/renderer';
+import {Font, renderToBuffer} from '@react-pdf/renderer';
 import React from 'react';
 import DataSingleton from '@/utils/dataUtils';
 import CvDocument from '@/components/CvDocument';
@@ -9,6 +9,9 @@ import path from 'path';
 import {promises as fs} from 'fs';
 
 export const dynamic = 'force-dynamic';
+
+// No automatic hyphenation: it split URLs and words ("rayzerdev.ver-cel.app"), which breaks ATS parsing
+Font.registerHyphenationCallback(word => [word]);
 
 // Helper pour créer l'élément sans conflit de types
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

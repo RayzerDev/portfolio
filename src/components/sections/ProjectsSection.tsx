@@ -3,7 +3,7 @@
 import Image from "next/image";
 import {Skeleton} from "@/components/ui/skeleton";
 import {Button} from "@/components/ui/button";
-import {Briefcase, CalendarIcon, ChevronLeft, ChevronRight, ExternalLink, Github} from "lucide-react";
+import {Briefcase, CalendarIcon, ChevronLeft, ChevronRight, ExternalLink, Github, Globe} from "lucide-react";
 import {useEffect, useState} from "react";
 import {useTranslation} from "@/hooks/useTranslation";
 import {ProjectModal} from "@/components/ProjectModal";
@@ -20,7 +20,7 @@ function formatDate(date: string | undefined, lang: string): string {
     return `${arr[parseInt(month, 10) - 1] ?? month} ${year}`;
 }
 
-function ProjectImage({src, alt, date, lang}: { src: string; alt: string; date?: string; lang: string }) {
+function ProjectImage({src, alt, date, lang, position}: { src: string; alt: string; date?: string; lang: string; position?: string }) {
     const [loaded, setLoaded] = useState(false);
     return (
         <div className="relative w-full aspect-video overflow-hidden bg-muted">
@@ -30,7 +30,7 @@ function ProjectImage({src, alt, date, lang}: { src: string; alt: string; date?:
                 alt={alt}
                 width={600}
                 height={340}
-                className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${loaded ? "opacity-100" : "opacity-0"}`}
+                className={`w-full h-full object-cover ${position === "top" ? "object-top" : ""} transition-transform duration-500 group-hover:scale-105 ${loaded ? "opacity-100" : "opacity-0"}`}
                 onLoad={() => setLoaded(true)}
             />
             {date && (
@@ -77,7 +77,7 @@ function ProjectCard({projet, lang, t, onSelect}: {
             onClick={() => onSelect(projet.id)}
         >
             {/* Image + date overlay */}
-            <ProjectImage src={projet.imagePreview} alt={projet.nom} date={projet.date} lang={lang}/>
+            <ProjectImage src={projet.imagePreview} alt={projet.nom} date={projet.date} lang={lang} position={projet.imagePosition}/>
 
             {/* Body */}
             <div className="p-5 flex flex-col gap-2.5 flex-1">
@@ -112,7 +112,18 @@ function ProjectCard({projet, lang, t, onSelect}: {
                 className="px-5 pb-4 pt-3 flex justify-between items-center border-t border-border/40"
                 onClick={e => e.stopPropagation()}
             >
-                <div>
+                <div className="flex items-center gap-3">
+                    {projet.websiteLink && (
+                        <a
+                            href={projet.websiteLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
+                        >
+                            <Globe className="w-3.5 h-3.5"/>
+                            {t("projectDetail.website")}
+                        </a>
+                    )}
                     {projet.githubLink ? (
                         <a
                             href={projet.githubLink}

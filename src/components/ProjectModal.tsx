@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import {CalendarIcon, ExternalLink, Github, Tag} from "lucide-react";
+import {CalendarIcon, ExternalLink, Github, Globe, Tag} from "lucide-react";
 import {useEffect, useState} from "react";
 import {Skeleton} from "@/components/ui/skeleton";
 import {Modal} from "@/components/ui/modal";
@@ -92,7 +92,7 @@ export function ProjectModal({projectId, onClose, lang, t}: ProjectModalProps) {
                                 src={project.imagePreview}
                                 alt={project.nom}
                                 fill
-                                className="object-cover"
+                                className={`object-cover ${project.imagePosition === "top" ? "object-top" : ""}`}
                                 onClick={() => setLightboxOpen(true)}
                             />
                         </div>
@@ -135,6 +135,20 @@ export function ProjectModal({projectId, onClose, lang, t}: ProjectModalProps) {
                             >
                                 <Github className="w-4 h-4 shrink-0"/>
                                 <span className="flex-1 truncate">{project.githubLink.replace('https://', '')}</span>
+                                <ExternalLink className="w-3.5 h-3.5 shrink-0 text-muted-foreground"/>
+                            </a>
+                        )}
+
+                        {/* Website */}
+                        {project.websiteLink && (
+                            <a
+                                href={project.websiteLink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-2.5 w-full rounded-lg border border-border/70 bg-muted/60 hover:bg-muted px-4 py-2.5 text-sm font-medium text-foreground hover:text-primary transition-colors"
+                            >
+                                <Globe className="w-4 h-4 shrink-0"/>
+                                <span className="flex-1 truncate">{project.websiteLink.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
                                 <ExternalLink className="w-3.5 h-3.5 shrink-0 text-muted-foreground"/>
                             </a>
                         )}
