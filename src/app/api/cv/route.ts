@@ -5,69 +5,52 @@ import React from 'react';
 import DataSingleton from '@/utils/dataUtils';
 import CvDocument from '@/components/CvDocument';
 import CvAtsDocument from '@/components/CvAtsDocument';
+import path from 'path';
+import {promises as fs} from 'fs';
 
 export const dynamic = 'force-dynamic';
 
 // No automatic hyphenation: it split URLs and words ("rayzerdev.ver-cel.app"), which breaks ATS parsing
 Font.registerHyphenationCallback(word => [word]);
 
-const CV_CACHE_TTL_MS = 60 * 60 * 1000; // 1h
-const cvCache = new Map<string, { buffer: Buffer; ts: number }>();
-
 // Helper pour créer l'élément sans conflit de types
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-function createCvElement(props: Record<string, unknown>, ats: boolean): React.ReactElement<DocumentProps> {
+function createCvElement(Component: any, props: Record<string, unknown>): React.ReactElement<DocumentProps> {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    return React.createElement((ats ? CvAtsDocument : CvDocument) as any, props) as React.ReactElement<DocumentProps>;
+    return (Component as any)(props) as React.ReactElement<DocumentProps>;
 }
 
-// The portrait is the static file public/images/profile.jpg (replace it to change the photo)
-async function fetchPortraitBase64(request: NextRequest): Promise<string | null> {
+async function fetchPortraitBase64(): Promise<string | null> {
     try {
-        const photoUrl = new URL('/images/profile.jpg', request.nextUrl.origin);
-        const res = await fetch(photoUrl.toString(), {
-            headers: {
-                Accept: 'image/*',
-            },
-        });
-        if (!res.ok) return null;
-        const buf = await res.arrayBuffer();
-        const base64 = Buffer.from(buf).toString('base64');
-        const mime = res.headers.get('content-type') || 'image/jpeg';
-        return `data:${mime};base64,${base64}`;
+        const localPath = path.join(process.cwd(), 'public', 'images', 'profile.jpg');
+        const buf = await fs.readFile(localPath);
+        const base64 = buf.toString('base64');
+        return `data:image/jpeg;base64,${base64}`;
     } catch {
         return null;
     }
 }
 
-function cvFilename(lang: string, ats: boolean) {
-    return `cv-louis-karamucki-${lang}${ats ? '-ats' : ''}.pdf`;
-}
-
 export async function GET(request: NextRequest) {
     const {searchParams} = new URL(request.url);
     const lang = (searchParams.get('lang') === 'en' ? 'en' : 'fr') as 'fr' | 'en';
-    const customTitle = searchParams.get('title') ?? undefined;
-    const customDescription = searchParams.get('description') ?? undefined;
-    // ?format=ats returns the plain single-column CV for applicant tracking systems
-    const ats = searchParams.get('format') === 'ats';
+    
+    // Format selection: 'classic' (design) or 'ats' (ATS optimized single-column)
+    const formatParam = (searchParams.get('format') || (searchParams.get('ats') === 'true' ? 'ats' : 'classic')).toLowerCase();
+    const isAts = formatParam === 'ats';
 
-    // Serve from cache when no custom params are involved
-    const cacheKey = `${lang}-${ats ? 'ats' : 'design'}`;
-    if (!customTitle && !customDescription) {
-        const entry = cvCache.get(cacheKey);
-        if (entry && Date.now() - entry.ts < CV_CACHE_TTL_MS) {
-            return new NextResponse(entry.buffer, {
-                status: 200,
-                headers: {
-                    'Content-Type': 'application/pdf',
-                    'Content-Disposition': `inline; filename="${cvFilename(lang, ats)}"`,
-                    'Cache-Control': 'public, max-age=3600',
-                    'X-Cache': 'HIT',
-                },
-            });
-        }
-    }
+    // Limit string lengths to prevent payload injection / memory bloat
+    const rawTitle = searchParams.get('title');
+    const rawDesc = searchParams.get('description');
+    const customTitle = rawTitle ? rawTitle.slice(0, 150).trim() : undefined;
+    const customDescription = rawDesc ? rawDesc.slice(0, 500).trim() : undefined;
+
+    const photoParam = searchParams.get('photo') ?? searchParams.get('picture') ?? searchParams.get('withPhoto');
+    const includePhoto = isAts 
+        ? false 
+        : (photoParam === null ? true : !['false', '0', 'no', 'none', 'off'].includes(photoParam.toLowerCase()));
+
+    const isDev = process.env.NODE_ENV !== 'production';
 
     const dataService = DataSingleton.getInstance();
 
@@ -77,17 +60,17 @@ export async function GET(request: NextRequest) {
         dataService.groupSkillsByCategory(lang),
         dataService.getHobbiesData(lang),
         dataService.getProjectsData(lang),
-        ats ? Promise.resolve(null) : fetchPortraitBase64(request),
+        includePhoto ? fetchPortraitBase64() : Promise.resolve(null),
     ]);
 
     const personalCat = lang === 'en' ? 'Personal Project' : 'Projet Personnel';
     const schoolCat = lang === 'en' ? 'School Project' : 'Projet Scolaire';
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const personalProjects = allProjects.filter((p: any) => p.category === personalCat).slice(0, 4);
+    const personalProjects = allProjects.filter((p: any) => p.category === personalCat).slice(0, 2);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const schoolProjects = allProjects.filter((p: any) => p.category === schoolCat).slice(0, 4);
+    const schoolProjects = allProjects.filter((p: any) => p.category === schoolCat).slice(0, 2);
 
-    const element = createCvElement({
+    const commonProps = {
         lang,
         workExperiences,
         degrees,
@@ -95,32 +78,39 @@ export async function GET(request: NextRequest) {
         hobbies,
         personalProjects,
         schoolProjects,
-        // The ATS CV lists the most recent projects of every category
-        projects: allProjects.slice(0, 5),
-        portraitSrc,
         portfolioUrl: 'rayzerdev.vercel.app',
         customTitle,
         customDescription,
-    }, ats);
+    };
 
-    const buffer = await renderToBuffer(element);
+    const element = isAts
+        ? createCvElement(CvAtsDocument, commonProps)
+        : createCvElement(CvDocument, {
+            ...commonProps,
+            portraitSrc,
+        });
 
-    // Populate cache for standard (no custom params) requests
-    if (!customTitle && !customDescription) {
-        cvCache.set(cacheKey, {buffer, ts: Date.now()});
+    try {
+        const buffer = await renderToBuffer(element);
+
+        const filename = isAts
+            ? `cv-louis-karamucki-ats-${lang}.pdf`
+            : `cv-louis-karamucki-${lang}.pdf`;
+
+        return new NextResponse(new Uint8Array(buffer), {
+            status: 200,
+            headers: {
+                'Content-Type': 'application/pdf',
+                'Content-Disposition': `inline; filename="${filename}"`,
+                'Cache-Control': isDev
+                    ? 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0'
+                    : 'public, s-maxage=3600, stale-while-revalidate=86400',
+                'Pragma': isDev ? 'no-cache' : 'public',
+                'X-Content-Type-Options': 'nosniff',
+            },
+        });
+    } catch (err) {
+        console.error('CV render error:', err);
+        return new NextResponse(String(err), {status: 500});
     }
-
-    const filename = cvFilename(lang, ats);
-
-    const isCustom = !!(customTitle || customDescription);
-
-    return new NextResponse(buffer, {
-        status: 200,
-        headers: {
-            'Content-Type': 'application/pdf',
-            'Content-Disposition': `inline; filename="${filename}"`,
-            'Cache-Control': isCustom ? 'private, no-store' : 'public, max-age=3600',
-            'X-Cache': 'MISS',
-        },
-    });
 }

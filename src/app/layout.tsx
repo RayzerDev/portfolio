@@ -22,7 +22,7 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="fr" suppressHydrationWarning>
-        <body className={`${body.variable} font-sans`}>
+        <body className={`${body.variable} font-sans`} suppressHydrationWarning>
         <ThemeProvider
             attribute="class"
             defaultTheme="system"

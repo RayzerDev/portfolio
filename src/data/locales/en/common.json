@@ -1,16 +1,16 @@
 {
   "nav": {
     "home": "Home",
-    "journey": "Journey",
     "skills": "Skills",
     "projects": "Projects",
-    "contact": "Contact"
+    "contact": "Contact",
+    "journey": "Journey"
   },
   "home": {
     "workExperiences": "Experience",
     "degrees": "Education",
-    "passions": "Hobbies",
     "present": "In progress",
+    "passions": "Hobbies",
     "ctaProjects": "See my projects",
     "intro": "Computer science engineering student building complete web applications, from the API to the interface.",
     "now": {
@@ -35,6 +35,9 @@
     "all": "All",
     "showMore": "Show more projects"
   },
+  "languages": {
+    "title": "Languages"
+  },
   "projectDetail": {
     "notFound": "Project not found",
     "description": "Description",
@@ -54,6 +57,7 @@
     "cvSubtitle": "A designed version, and a plain-text ATS version for applicant tracking systems.",
     "cvButton": "Download Resume",
     "cvGenerating": "Generating…",
+    "cvWithPhoto": "Include profile photo",
     "cvAtsButton": "ATS version",
     "cvAtsHint": "Plain single-column CV that applicant tracking systems can read.",
     "cvLabel": "Resume"

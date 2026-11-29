@@ -1,16 +1,16 @@
 {
   "nav": {
     "home": "Accueil",
-    "journey": "Parcours",
     "skills": "Compétences",
     "projects": "Projets",
-    "contact": "Contact"
+    "contact": "Contact",
+    "journey": "Parcours"
   },
   "home": {
     "workExperiences": "Expériences",
     "degrees": "Diplômes",
-    "passions": "Passions",
     "present": "En cours",
+    "passions": "Passions",
     "ctaProjects": "Voir mes projets",
     "intro": "Étudiant ingénieur en informatique, je développe des applications web complètes, de l'API jusqu'à l'interface.",
     "now": {
@@ -35,6 +35,9 @@
     "all": "Tous",
     "showMore": "Voir plus de projets"
   },
+  "languages": {
+    "title": "Langues"
+  },
   "projectDetail": {
     "notFound": "Projet non trouvé",
     "description": "Description",
@@ -54,6 +57,7 @@
     "cvSubtitle": "Une version mise en page, et une version ATS en texte simple pour les logiciels de recrutement.",
     "cvButton": "Télécharger le CV",
     "cvGenerating": "Génération en cours…",
+    "cvWithPhoto": "Inclure la photo de profil",
     "cvAtsButton": "Version ATS",
     "cvAtsHint": "CV en texte simple sur une colonne, lisible par les logiciels de recrutement.",
     "cvLabel": "CV"

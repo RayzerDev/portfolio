@@ -10,13 +10,14 @@ export type CvFormat = "design" | "ats";
  *   Generates the CV PDF in the current language and opens it in a new tab.
  *   The tab is opened synchronously on click so popup blockers allow it.
  * Output
- *   { loading, download }: the format being generated (or null) and the click handler.
+ *   { loading, download }: the format being generated (or null) and the click handler,
+ *   whose second argument removes the photo from the designed CV when false.
  */
 export function useCvDownload() {
     const {lang} = useLanguage();
     const [loading, setLoading] = useState<CvFormat | null>(null);
 
-    const download = async (format: CvFormat) => {
+    const download = async (format: CvFormat, withPhoto = true) => {
         const newWindow = window.open('', '_blank');
 
         if (!newWindow) {
@@ -26,7 +27,8 @@ export function useCvDownload() {
 
         setLoading(format);
         try {
-            const res = await fetch(`/api/cv?lang=${lang}${format === "ats" ? "&format=ats" : ""}`);
+            const query = format === "ats" ? "&format=ats" : withPhoto ? "" : "&photo=false";
+            const res = await fetch(`/api/cv?lang=${lang}${query}`);
 
             if (!res.ok) {
                 window.alert(`Failed to load the CV (Status: ${res.status}). Please try again later.`);

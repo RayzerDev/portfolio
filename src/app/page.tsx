@@ -10,6 +10,7 @@ import {Row, Section} from "@/components/Section";
 import {SkillsSection} from "@/components/sections/SkillsSection";
 import {ProjectsSection} from "@/components/sections/ProjectsSection";
 import {ContactSection} from "@/components/sections/ContactSection";
+import {LanguagesSection} from "@/components/sections/LanguagesSection";
 
 // "09/26" or "09/2026" → "Sep. 2026"
 function formatDate(dateStr: string, lang: string): string {
@@ -40,6 +41,7 @@ interface TimelineEntry {
     fin: string;
     subtitle: string;
     location: string;
+    description?: string;
 }
 
 /*
@@ -65,6 +67,9 @@ function Timeline({entries, lang, presentLabel}: { entries: TimelineEntry[]; lan
                         <div className="min-w-0">
                             <h4 className="font-semibold text-secondary leading-snug">{entry.nom}</h4>
                             <p className="text-sm text-muted-foreground">{entry.subtitle}, {entry.location}</p>
+                            {entry.description && (
+                                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{entry.description}</p>
+                            )}
                         </div>
                         <p className="text-sm text-muted-foreground sm:text-right">{entry.type}</p>
                     </li>
@@ -185,9 +190,11 @@ export default function Home() {
 
     const workEntries: TimelineEntry[] = workExperiences.map(e => ({
         id: e.id, nom: e.nom, type: e.type, debut: e.debut, fin: e.fin, subtitle: e.entreprise, location: e.ville,
+        description: e.description,
     }));
     const degreeEntries: TimelineEntry[] = degrees.map(d => ({
         id: d.id, nom: d.nom, type: d.type, debut: d.debut, fin: d.fin, subtitle: d.ecole, location: d.ville,
+        description: d.description,
     }));
 
     return (
@@ -207,6 +214,8 @@ export default function Home() {
 
             <SkillsSection/>
             <ProjectsSection/>
+
+            <LanguagesSection/>
 
             <Section id="hobbies" title={t("home.passions")}>
                 <div className="divide-y divide-border">

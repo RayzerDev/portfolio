@@ -303,27 +303,75 @@
     "competenceIds": [
       "33",
       "23",
-      "25"
+      "25",
+      "11",
+      "17"
     ],
     "date": "09/2026"
   },
   {
     "id": "17",
-    "nom": "ChtiFaceBouc",
-    "nom_en": "ChtiFaceBouc",
-    "category": "Projet Scolaire",
-    "category_en": "School Project",
+    "nom": "Airsoft Matcher & Scraper",
     "imagePreview": "/images/projects/default.jpg",
-    "description": "Mini réseau social multiplateforme (Android, Web, Windows) développé seul avec Flutter et Firebase. Authentification par e-mail, Google et téléphone (code par SMS), profils avec avatar et bannière, publications avec texte et image, commentaires et mentions « J'aime » avec notifications. Les données sont stockées dans Firestore et les images dans Firebase Storage, avec une interface à effet de verre translucide.",
-    "description_en": "A cross-platform mini social network (Android, Web, Windows) built solo with Flutter and Firebase. Email, Google and phone (OTP) sign-in, profiles with avatar and banner, text and image posts, comments and likes with notifications. Data lives in Firestore and images in Firebase Storage, with a liquid glass interface.",
-    "shortDescription": "Mini réseau social multiplateforme en Flutter et Firebase.",
-    "shortDescription_en": "Cross-platform mini social network built with Flutter and Firebase.",
-    "githubLink": "https://github.com/RayzerDev/ChtiFaceBouc",
-    "competenceIds": [],
+    "category": "Projet Personnel",
+    "category_en": "Personal Project",
+    "description": "Plateforme web communautaire pour l'airsoft : scraper automatisé de boutiques en ligne pour indexer et comparer les prix des répliques et pièces détachées, combiné à un système de vérification de compatibilité et un espace communautaire (avis, fiches et retours d'expérience).",
+    "description_en": "Community web platform for airsoft enthusiasts: automated e-commerce web scrapers to index and compare replica and part prices, combined with a compatibility verification system and collaborative community features.",
+    "shortDescription": "Comparateur et vérificateur de compatibilité de pièces d'airsoft avec scraper e-commerce et plateforme communautaire.",
+    "shortDescription_en": "Airsoft parts compatibility checker and comparison platform with e-commerce scraper and community features.",
+    "competenceIds": [
+      "13",
+      "33",
+      "23",
+      "35",
+      "10",
+      "17"
+    ],
+    "nom_en": "Airsoft Compatibility & Price Matcher",
     "date": "09/2026"
   },
   {
     "id": "18",
+    "nom": "Serveur Nomade & Tunnel Cloud",
+    "imagePreview": "/images/projects/default.jpg",
+    "category": "Projet Personnel",
+    "category_en": "Personal Project",
+    "description": "Reconditionnement d'un ancien PC portable en serveur personnel nomade orchestré sous Nomad et Docker. Hébergement de Jellyfin (médias), Immich (photos) et bot Discord. Mise en place d'un tunnel sécurisé reliant le serveur local à une instance Oracle Cloud pour une exposition externe sans ouverture de ports locaux.",
+    "description_en": "Repurposing of an old laptop into a portable home server orchestrated with Nomad and Docker. Self-hosted Jellyfin (media), Immich (photos), and Discord bot. Configured a secure network tunnel connecting the local machine to an Oracle Cloud VM for safe external access without local open ports.",
+    "shortDescription": "Serveur nomade auto-hébergé (Nomad, Jellyfin, Immich, Bot Discord) avec tunnel sécurisé vers Oracle Cloud.",
+    "shortDescription_en": "Self-hosted home server (Nomad, Jellyfin, Immich, Discord bot) linked via secure tunnel to Oracle Cloud VM.",
+    "competenceIds": [
+      "38",
+      "37",
+      "19",
+      "11",
+      "17"
+    ],
+    "nom_en": "Nomad Home Server & Cloud Tunnel",
+    "date": "08/2026"
+  },
+  {
+    "id": "19",
+    "nom": "Ch'ti Face Bouc",
+    "imagePreview": "/images/projects/ChtiFaceBouc.png",
+    "category": "Projet Scolaire",
+    "category_en": "School Project",
+    "description": "Mini réseau social multiplateforme (Android, Web, Windows) développé seul avec Flutter et Firebase. Authentification par e-mail, Google et téléphone (code par SMS), profils avec avatar et bannière, publications avec texte et image, commentaires et mentions « J'aime » avec notifications. Les données sont stockées dans Firestore et les images dans Firebase Storage, avec une interface à effet de verre translucide.",
+    "description_en": "Ch'ti Face Bouc is a social mobile app built with Flutter and Firebase. It allows users to post, browse, like, and comment on image posts, alongside full profile customization (bio, avatar) and multi-provider authentication (Google, phone number/SMS, and email).",
+    "shortDescription": "Mini réseau social multiplateforme en Flutter et Firebase.",
+    "shortDescription_en": "Social mobile app (Flutter / Firebase): photo posts, likes, comments, and multi-method authentication.",
+    "githubLink": "https://github.com/RayzerDev/ChtiFaceBouc",
+    "competenceIds": [
+      "40",
+      "41",
+      "42",
+      "17"
+    ],
+    "nom_en": "Ch'ti Face Bouc",
+    "date": "04/2026"
+  },
+  {
+    "id": "20",
     "nom": "Burger Quiz",
     "nom_en": "Burger Quiz",
     "category": "Projet Scolaire",
@@ -344,7 +392,7 @@
     "date": "07/2025"
   },
   {
-    "id": "19",
+    "id": "21",
     "nom": "Tripfolio (recommandation)",
     "nom_en": "Tripfolio (recommendation)",
     "category": "Projet Scolaire",
@@ -365,7 +413,7 @@
     "date": "05/2025"
   },
   {
-    "id": "20",
+    "id": "22",
     "nom": "O'De France",
     "nom_en": "O'De France",
     "category": "Projet Scolaire",
@@ -383,7 +431,7 @@
     "date": "06/2023"
   },
   {
-    "id": "21",
+    "id": "23",
     "nom": "Live Musics",
     "nom_en": "Live Musics",
     "category": "Projet Scolaire",
