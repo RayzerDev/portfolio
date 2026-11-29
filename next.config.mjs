@@ -40,14 +40,6 @@ const nextConfig = {
     turbopack: {
         root: process.cwd(),
     },
-    // Old multi-page routes now live as sections of the one-page home
-    async redirects() {
-        return [
-            {source: '/skills', destination: '/#skills', permanent: true},
-            {source: '/projects', destination: '/#projects', permanent: true},
-            {source: '/contact', destination: '/#contact', permanent: true},
-        ];
-    },
     async headers() {
         return [
             {

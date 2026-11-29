@@ -3,221 +3,282 @@
 import Image from "next/image";
 import {Skeleton} from "@/components/ui/skeleton";
 import {Button} from "@/components/ui/button";
-import {Github, Globe, Plus} from "lucide-react";
-import {useEffect, useMemo, useState} from "react";
+import {Briefcase, CalendarIcon, ChevronLeft, ChevronRight, ExternalLink, Github} from "lucide-react";
+import {useEffect, useState} from "react";
 import {useTranslation} from "@/hooks/useTranslation";
 import {ProjectModal} from "@/components/ProjectModal";
-import {Section} from "@/components/Section";
 
-const PAGE_SIZE = 6;
-const DEFAULT_IMAGE = "/images/projects/default.jpg";
+const PROJECTS_PER_PAGE = 3;
 
 function formatDate(date: string | undefined, lang: string): string {
     if (!date) return '';
     const [month, year] = date.split('/');
     if (!month || !year) return date;
-    const monthsFr = ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'];
-    const monthsEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const monthsFr = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+    const monthsEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     const arr = lang === 'en' ? monthsEn : monthsFr;
     return `${arr[parseInt(month, 10) - 1] ?? month} ${year}`;
 }
 
-// "MM/YYYY" → sortable number, newest first
-function dateKey(date?: string): number {
-    const [m, y] = (date || '').split('/').map(Number);
-    return (y || 0) * 12 + (m || 0);
-}
-
-/*
- * Parameters
- *   projet: the project; position: "top" to anchor portrait photos to the top.
- * What it does
- *   Shows the project image, or a typographic cover when the project only has the default image.
- * Output
- *   A 16:9 cover.
- */
-function ProjectCover({projet}: { projet: any }) {
+function ProjectImage({src, alt, date, lang}: { src: string; alt: string; date?: string; lang: string }) {
     const [loaded, setLoaded] = useState(false);
-
-    if (!projet.imagePreview || projet.imagePreview === DEFAULT_IMAGE) {
-        return (
-            <div className="relative w-full aspect-video bg-accent flex items-end p-4 overflow-hidden">
-                <span aria-hidden
-                      className="text-2xl font-semibold leading-tight tracking-[-0.02em] text-accent-foreground/80 line-clamp-2">
-                    {projet.nom}
-                </span>
-            </div>
-        );
-    }
-
     return (
         <div className="relative w-full aspect-video overflow-hidden bg-muted">
             {!loaded && <Skeleton className="absolute inset-0 w-full h-full rounded-none"/>}
             <Image
-                src={projet.imagePreview}
-                alt=""
+                src={src}
+                alt={alt}
                 width={600}
                 height={340}
-                className={`w-full h-full object-cover ${projet.imagePosition === "top" ? "object-top" : ""} transition-opacity duration-300 ${loaded ? "opacity-100" : "opacity-0"}`}
+                className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${loaded ? "opacity-100" : "opacity-0"}`}
                 onLoad={() => setLoaded(true)}
             />
+            {date && (
+                <span className="absolute top-3 left-3 flex items-center gap-1 rounded-full bg-black/60 backdrop-blur-md text-white px-2.5 py-0.5 text-xs font-medium shadow-sm">
+                    <CalendarIcon className="w-3 h-3"/>
+                    {formatDate(date, lang)}
+                </span>
+            )}
         </div>
     );
 }
 
 function ProjectCardSkeleton() {
     return (
-        <div className="rounded-md border border-border bg-card overflow-hidden">
+        <div className="rounded-2xl border border-border/60 bg-card overflow-hidden flex flex-col">
             <Skeleton className="w-full aspect-video rounded-none"/>
-            <div className="p-5 flex flex-col gap-3">
+            <div className="p-5 flex flex-col gap-3 flex-1">
                 <Skeleton className="h-5 w-3/4"/>
                 <Skeleton className="h-4 w-full"/>
                 <Skeleton className="h-4 w-2/3"/>
+                <div className="flex gap-2 mt-1">
+                    <Skeleton className="h-5 w-16 rounded-full"/>
+                    <Skeleton className="h-5 w-16 rounded-full"/>
+                    <Skeleton className="h-5 w-16 rounded-full"/>
+                </div>
+            </div>
+            <div className="px-5 pb-4 flex justify-between items-center border-t border-border/40 pt-3">
+                <Skeleton className="h-4 w-20"/>
+                <Skeleton className="h-4 w-24"/>
             </div>
         </div>
     );
 }
 
-/*
- * Parameters
- *   projet: the project; showCategory: display the category (only useful when several are listed).
- * What it does
- *   Renders a project card. The whole card opens the detail modal; the GitHub or website link
- *   stays independently clickable above it.
- * Output
- *   A project card.
- */
-function ProjectCard({projet, lang, t, onSelect, showCategory}: {
+function ProjectCard({projet, lang, t, onSelect}: {
     projet: any;
     lang: string;
     t: (k: string) => string;
     onSelect: (id: string) => void;
-    showCategory: boolean;
 }) {
-    const link = projet.githubLink
-        ? {href: projet.githubLink, Icon: Github, label: "GitHub"}
-        : projet.websiteLink
-            ? {href: projet.websiteLink, Icon: Globe, label: t("projectDetail.website")}
-            : null;
-
     return (
-        <article
-            className="group relative rounded-md border border-border bg-card overflow-hidden flex flex-col transition-colors hover:border-primary/60">
-            <ProjectCover projet={projet}/>
-            <div className="p-4 flex flex-col gap-1.5 flex-1">
-                <p className="text-xs text-muted-foreground">
-                    {[showCategory ? projet.category : null, formatDate(projet.date, lang)].filter(Boolean).join(", ")}
+        <div
+            className="group rounded-2xl border border-border/60 bg-card/90 backdrop-blur-sm overflow-hidden flex flex-col hover:-translate-y-1.5 hover:shadow-xl hover:border-primary/40 transition-all duration-300 cursor-pointer"
+            onClick={() => onSelect(projet.id)}
+        >
+            {/* Image + date overlay */}
+            <ProjectImage src={projet.imagePreview} alt={projet.nom} date={projet.date} lang={lang}/>
+
+            {/* Body */}
+            <div className="p-5 flex flex-col gap-2.5 flex-1">
+                <h4 className="font-semibold text-base text-foreground leading-snug group-hover:text-primary transition-colors">
+                    {projet.nom}
+                </h4>
+                <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">
+                    {projet.shortDescription}
                 </p>
-                <h3 className="font-semibold text-secondary leading-snug">
-                    {/* Stretched button: makes the whole card clickable while keeping valid markup */}
-                    <button onClick={() => onSelect(projet.id)}
-                            className="text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
-                        {projet.nom}
-                    </button>
-                </h3>
-                <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">{projet.shortDescription}</p>
+                {/* Skill chips */}
                 {(projet.skills || []).length > 0 && (
-                    <p className="mt-auto pt-2 text-xs text-muted-foreground">
-                        {(projet.skills || []).map((s: any) => s.nom).join(", ")}
-                    </p>
+                    <div className="flex flex-wrap gap-1.5 mt-auto pt-2">
+                        {(projet.skills || []).slice(0, 4).map((skill: any) => (
+                            <span
+                                key={skill.id}
+                                className="inline-flex items-center rounded-full border border-border/60 bg-background/80 px-2 py-0.5 text-xs text-muted-foreground"
+                            >
+                                {skill.nom}
+                            </span>
+                        ))}
+                        {(projet.skills || []).length > 4 && (
+                            <span className="inline-flex items-center rounded-full border border-border/60 bg-background/80 px-2 py-0.5 text-xs text-muted-foreground">
+                                +{projet.skills.length - 4}
+                            </span>
+                        )}
+                    </div>
                 )}
             </div>
-            {link && (
-                <div className="px-4 pb-4">
-                    <a href={link.href} target="_blank" rel="noopener noreferrer"
-                       className="relative z-10 inline-flex items-center gap-1.5 text-sm font-medium text-foreground hover:text-primary">
-                        <link.Icon className="w-4 h-4"/>
-                        {link.label}
-                    </a>
+
+            {/* Footer */}
+            <div
+                className="px-5 pb-4 pt-3 flex justify-between items-center border-t border-border/40"
+                onClick={e => e.stopPropagation()}
+            >
+                <div>
+                    {projet.githubLink ? (
+                        <a
+                            href={projet.githubLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors hover:scale-105 active:scale-95 duration-150"
+                            onClick={e => e.stopPropagation()}
+                        >
+                            <Github className="w-3.5 h-3.5"/>
+                            GitHub
+                        </a>
+                    ) : <span/>}
                 </div>
-            )}
-        </article>
+                <button
+                    onClick={() => onSelect(projet.id)}
+                    className="flex items-center gap-1 text-xs font-medium text-primary hover:text-primary/80 transition-all hover:translate-x-0.5 active:scale-95 cursor-pointer"
+                >
+                    <ExternalLink className="w-3.5 h-3.5"/>
+                    {t("projects.seeProject")}
+                </button>
+            </div>
+        </div>
     );
 }
 
-/*
- * Parameters
- *   none (reads the current language from the context).
- * What it does
- *   Lists all projects newest first, filterable by category, six at a time with a "show more" button.
- * Output
- *   The projects section and its detail modal.
- */
+function CategorySection({categorie, projets, t, lang, onSelectProject}: {
+    categorie: string;
+    projets: any[];
+    t: (key: string) => string;
+    lang: string;
+    onSelectProject: (id: string) => void;
+}) {
+    const [page, setPage] = useState(1);
+    const [direction, setDirection] = useState<'right' | 'left'>('right');
+    const totalPages = Math.ceil(projets.length / PROJECTS_PER_PAGE);
+    const paginated = projets.slice((page - 1) * PROJECTS_PER_PAGE, page * PROJECTS_PER_PAGE);
+
+    const handlePrev = () => {
+        if (page > 1) {
+            setDirection('left');
+            setPage(p => p - 1);
+        }
+    };
+
+    const handleNext = () => {
+        if (page < totalPages) {
+            setDirection('right');
+            setPage(p => p + 1);
+        }
+    };
+
+    return (
+        <div className="mb-12">
+            <div className="flex items-center justify-between mb-5">
+                <div className="flex items-center gap-3">
+                    <h3 className="text-2xl font-bold text-secondary">{categorie}</h3>
+                    <span className="rounded-full bg-primary/10 text-primary px-2.5 py-0.5 text-xs font-semibold tabular-nums">
+                        {projets.length}
+                    </span>
+                </div>
+                {totalPages > 1 && (
+                    <div className="flex items-center gap-2">
+                        <Button
+                            variant="outline"
+                            size="icon"
+                            className="h-8 w-8 active:scale-95 transition-transform"
+                            onClick={handlePrev}
+                            disabled={page === 1}
+                            aria-label="Previous projects"
+                        >
+                            <ChevronLeft className="w-4 h-4"/>
+                        </Button>
+                        <span className="text-sm font-medium text-muted-foreground tabular-nums w-12 text-center">{page} / {totalPages}</span>
+                        <Button
+                            variant="outline"
+                            size="icon"
+                            className="h-8 w-8 active:scale-95 transition-transform"
+                            onClick={handleNext}
+                            disabled={page === totalPages}
+                            aria-label="Next projects"
+                        >
+                            <ChevronRight className="w-4 h-4"/>
+                        </Button>
+                    </div>
+                )}
+            </div>
+            <div className="overflow-hidden p-1 -m-1">
+                <div
+                    key={`${categorie}-page-${page}`}
+                    className={`grid sm:grid-cols-2 lg:grid-cols-3 gap-6 ${
+                        direction === 'right' ? 'animate-slide-right' : 'animate-slide-left'
+                    }`}
+                >
+                    {paginated.map((projet) => (
+                        <ProjectCard key={projet.id} projet={projet} lang={lang} t={t} onSelect={onSelectProject}/>
+                    ))}
+                </div>
+            </div>
+        </div>
+    );
+}
+
 export function ProjectsSection() {
     const {t, lang} = useTranslation();
     const [groupedProjects, setGroupedProjects] = useState<Record<string, any[]>>({});
     const [loading, setLoading] = useState(true);
     const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
-    const [category, setCategory] = useState<string | null>(null);
-    const [visible, setVisible] = useState(PAGE_SIZE);
 
     useEffect(() => {
-        let stale = false;
+        let active = true;
         setLoading(true);
         fetch(`/api/projects?lang=${lang}`)
             .then(r => r.json())
             .then(data => {
-                if (stale) return;
-                setGroupedProjects(data);
-                setCategory(null);
-                setLoading(false);
+                if (active) {
+                    setGroupedProjects(data);
+                    setLoading(false);
+                }
+            })
+            .catch(() => {
+                if (active) setLoading(false);
             });
-        return () => { stale = true; };
+        return () => {
+            active = false;
+        };
     }, [lang]);
 
-    const all = useMemo(
-        () => Object.values(groupedProjects).flat().sort((a, b) => dateKey(b.date) - dateKey(a.date)),
-        [groupedProjects],
-    );
-    const filtered = category ? groupedProjects[category] ?? [] : all;
-    const filters: [string | null, string, number][] = [
-        [null, t("projects.all"), all.length],
-        ...Object.entries(groupedProjects).map(([cat, list]) => [cat, cat, list.length] as [string, string, number]),
-    ];
-
-    const selectCategory = (cat: string | null) => {
-        setCategory(cat);
-        setVisible(PAGE_SIZE);
-    };
-
     return (
-        <>
-            <Section id="projects" title={t("projects.title")}>
-                <div className="flex flex-wrap gap-1.5 mb-6" role="group" aria-label={t("projects.title")}>
-                    {filters.map(([value, label, count]) => (
-                        <button
-                            key={label}
-                            onClick={() => selectCategory(value)}
-                            aria-pressed={category === value}
-                            className={`rounded-md border px-3 py-1 text-sm font-medium transition-colors ${
-                                category === value
-                                    ? "border-secondary bg-secondary text-secondary-foreground"
-                                    : "border-border bg-card text-foreground hover:border-primary/60"
-                            }`}
-                        >
-                            {label} <span className="tabular-nums opacity-70">{count}</span>
-                        </button>
+        <section id="projects" className="scroll-mt-24 mb-16 md:mb-24">
+            <div className="flex items-center gap-3 mb-8">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <Briefcase className="h-5 w-5"/>
+                </div>
+                <div>
+                    <h2 className="text-3xl font-bold tracking-tight text-secondary">
+                        {t("projects.title")}
+                    </h2>
+                    <p className="text-sm text-muted-foreground mt-0.5">
+                        {t("projects.subtitle")}
+                    </p>
+                </div>
+            </div>
+
+            {loading ? (
+                <div className="flex flex-col gap-8">
+                    {[1, 2].map((cat) => (
+                        <div key={cat} className="mb-6">
+                            <Skeleton className="h-7 w-48 mb-5"/>
+                            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                                {[1, 2, 3].map((i) => <ProjectCardSkeleton key={i}/>)}
+                            </div>
+                        </div>
                     ))}
                 </div>
-
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {loading
-                        ? [1, 2, 3].map(i => <ProjectCardSkeleton key={i}/>)
-                        : filtered.slice(0, visible).map(projet => (
-                            <ProjectCard key={projet.id} projet={projet} lang={lang} t={t}
-                                         onSelect={setSelectedProjectId} showCategory={category === null}/>
-                        ))}
-                </div>
-
-                {!loading && filtered.length > visible && (
-                    <div className="mt-6">
-                        <Button variant="outline" onClick={() => setVisible(v => v + PAGE_SIZE)}>
-                            <Plus className="w-4 h-4 mr-2"/>
-                            {t("projects.showMore")} ({filtered.length - visible})
-                        </Button>
-                    </div>
-                )}
-            </Section>
+            ) : (
+                Object.entries(groupedProjects).map(([categorie, projets]) => (
+                    <CategorySection
+                        key={categorie}
+                        categorie={categorie}
+                        projets={projets}
+                        t={t}
+                        lang={lang}
+                        onSelectProject={setSelectedProjectId}
+                    />
+                ))
+            )}
 
             <ProjectModal
                 projectId={selectedProjectId}
@@ -225,6 +286,6 @@ export function ProjectsSection() {
                 lang={lang}
                 t={t}
             />
-        </>
+        </section>
     );
 }

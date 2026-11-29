@@ -33,14 +33,17 @@ const LanguageContext = createContext<LanguageContextType>({
 });
 
 export function LanguageProvider({children}: { children: React.ReactNode }) {
-    // The first client render must match the server one, otherwise React reports a hydration error
-    const [lang, setLangState] = useState<Lang>("fr");
+    const [lang, setLangState] = useState<Lang>(getInitialLanguage);
 
     useEffect(() => {
         const current = getInitialLanguage();
-        setLangState(current);
-        document.documentElement.lang = current;
-    }, []);
+        if (current !== lang) {
+            setLangState(current);
+        }
+        if (typeof document !== "undefined") {
+            document.documentElement.lang = current;
+        }
+    }, [lang]);
 
     const setLang = (newLang: Lang) => {
         setLangState(newLang);

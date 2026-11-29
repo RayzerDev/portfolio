@@ -3,7 +3,6 @@ const config: {
     theme: {
         extend: {
             borderRadius: { md: string; sm: string; lg: string };
-            fontFamily: { sans: string[] };
             backgroundImage: { "gradient-conic": string; "gradient-radial": string };
             colors: {
                 border: string;
@@ -33,9 +32,6 @@ const config: {
     ],
     theme: {
         extend: {
-            fontFamily: {
-                sans: ['var(--font-body)', 'system-ui', 'sans-serif'],
-            },
             backgroundImage: {
                 'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
                 'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))'

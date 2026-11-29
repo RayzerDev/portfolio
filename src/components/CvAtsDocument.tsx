@@ -90,6 +90,7 @@ const styles = StyleSheet.create({
         fontSize: 18,
         fontFamily: 'Helvetica-Bold',
         color: C.accent,
+        letterSpacing: 0.5,
         marginBottom: 2,
         textTransform: 'uppercase',
     },
@@ -130,6 +131,7 @@ const styles = StyleSheet.create({
         fontFamily: 'Helvetica-Bold',
         color: C.accent,
         textTransform: 'uppercase',
+        letterSpacing: 0.6,
         borderBottomWidth: 1,
         borderBottomColor: C.line,
         paddingBottom: 1.5,
@@ -290,7 +292,6 @@ export const CvAtsDocument: React.FC<CvAtsDocumentProps> = ({
         frLang: 'French (Native)',
         enLang: 'English (TOEIC 710 · B2 Working Proficiency)',
         location: 'Nord-Pas-de-Calais, France',
-        present: 'Present',
     } : {
         defaultJob: 'Développeur Logiciel',
         defaultTagline: 'Étudiant en cycle ingénieur informatique à IMT Nord Europe (en alternance). Passionné par le génie logiciel, le développement web full-stack et les architectures logicielles modernes.',
@@ -308,7 +309,6 @@ export const CvAtsDocument: React.FC<CvAtsDocumentProps> = ({
         frLang: 'Français (Langue maternelle)',
         enLang: 'Anglais (TOEIC 710 · Niveau B2 opérationnel)',
         location: 'Nord-Pas-de-Calais, France',
-        present: "Aujourd'hui",
     };
 
     const targetTitle = customTitle || L.defaultJob;
@@ -370,7 +370,7 @@ export const CvAtsDocument: React.FC<CvAtsDocumentProps> = ({
                                     {e.nom} – <Text style={{ fontFamily: 'Helvetica', color: C.muted }}>{e.entreprise} ({e.ville})</Text>
                                 </Text>
                                 <Text style={styles.itemDates}>
-                                    {fmtDate(e.debut, lang)} – {fmtDate(e.fin, lang) || L.present}
+                                    {fmtDate(e.debut, lang)} – {fmtDate(e.fin, lang)}
                                 </Text>
                             </View>
                             <Text style={styles.itemSub}>{e.type}</Text>

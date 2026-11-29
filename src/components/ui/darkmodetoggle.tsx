@@ -46,7 +46,7 @@ export function ModeToggle() {
             onClick={handleClick}
             aria-label={actionText}
             title={actionText}
-            className="flex items-center justify-center w-8 h-8 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+            className="flex items-center justify-center w-8 h-8 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-all"
         >
             <Icon size={15}/>
         </button>

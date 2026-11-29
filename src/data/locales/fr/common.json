@@ -3,63 +3,54 @@
     "home": "Accueil",
     "skills": "Compétences",
     "projects": "Projets",
-    "contact": "Contact",
-    "journey": "Parcours"
+    "languages": "Langues",
+    "passions": "Passions",
+    "contact": "Contact"
   },
   "home": {
+    "description": "Étudiant en 2ème année du cycle ingénieur en informatique à l'IMT Nord Europe, en alternance. Découvrez mon parcours, mes compétences ainsi que mes projets.",
     "workExperiences": "Expériences",
     "degrees": "Diplômes",
-    "present": "En cours",
-    "passions": "Passions",
-    "ctaProjects": "Voir mes projets",
-    "intro": "Étudiant ingénieur en informatique, je développe des applications web complètes, de l'API jusqu'à l'interface.",
-    "now": {
-      "work": "Développeur logiciel chez Lenrek Informatique",
-      "school": "Cycle ingénieur à l’IMT Nord Europe, 2025–2028",
-      "business": "Fondateur de LK Booth",
-      "workLabel": "Alternance",
-      "schoolLabel": "Formation",
-      "businessLabel": "Entreprise"
-    },
-    "ctaCv": "Télécharger mon CV",
-    "journey": "Parcours"
+    "present": "En cours"
   },
   "skills": {
     "title": "Compétences",
-    "subtitle": "Les langages, frameworks et outils avec lesquels je travaille."
+    "subtitle": "Les technologies et outils que j'utilise au quotidien."
   },
   "projects": {
-    "title": "Projets",
-    "subtitle": "Une sélection de projets personnels, scolaires et entrepreneuriaux.",
-    "seeProject": "Voir le projet",
-    "all": "Tous",
-    "showMore": "Voir plus de projets"
+    "title": "Mes Projets",
+    "subtitle": "Une sélection de projets personnels et académiques.",
+    "seeProject": "Voir le projet"
   },
   "languages": {
-    "title": "Langues"
+    "title": "Langues",
+    "subtitle": "Langues maîtrisées et certifications linguistiques."
+  },
+  "passions": {
+    "title": "Centres d'intérêt",
+    "subtitle": "Mes passions et activités en dehors de l'informatique."
   },
   "projectDetail": {
     "notFound": "Projet non trouvé",
     "description": "Description",
     "githubRepo": "Dépôt GitHub",
     "technologies": "Technologies utilisées",
-    "backToProjects": "← Retour aux projets",
-    "website": "Site web"
+    "backToProjects": "← Retour aux projets"
   },
   "contact": {
-    "title": "Contact",
-    "subtitle": "Pour une alternance, un stage ou un projet.",
-    "emailLabel": "E-mail",
+    "title": "Contactez-moi",
+    "subtitle": "N'hésitez pas à me contacter pour toute demande ou collaboration.",
+    "emailLabel": "Email",
     "linkedinLabel": "LinkedIn",
     "githubLabel": "GitHub",
     "locationLabel": "Localisation",
     "cvTitle": "Télécharger mon CV",
-    "cvSubtitle": "Une version mise en page, et une version ATS en texte simple pour les logiciels de recrutement.",
+    "cvSubtitle": "Choisissez le format de CV souhaité et téléchargez-le au format PDF.",
+    "cvFormatLabel": "Format du CV :",
+    "cvFormatClassic": "Design Moderne",
+    "cvFormatAts": "Format ATS (Optimisé recruteurs)",
     "cvButton": "Télécharger le CV",
     "cvGenerating": "Génération en cours…",
-    "cvWithPhoto": "Inclure la photo de profil",
-    "cvAtsButton": "Version ATS",
-    "cvAtsHint": "CV en texte simple sur une colonne, lisible par les logiciels de recrutement.",
-    "cvLabel": "CV"
+    "cvWithPhoto": "Inclure la photo de profil"
   }
 }

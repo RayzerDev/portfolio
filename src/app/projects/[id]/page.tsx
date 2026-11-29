@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import {useParams} from "next/navigation";
-import {CalendarIcon, Github, Globe} from "lucide-react";
+import {CalendarIcon, Github} from "lucide-react";
 import {useEffect, useState} from "react";
 import {useTranslation} from "@/hooks/useTranslation";
 import {ImageLightbox, ZoomableImage} from "@/components/ui/ImageLightbox";
@@ -27,10 +27,8 @@ export default function Project() {
 
     useEffect(() => {
         if (!projectId) return;
-        let stale = false;
         fetch(`/api/projects/${projectId}?lang=${lang}`)
             .then(r => {
-                if (stale) return null;
                 if (r.status === 404) {
                     setNotFound(true);
                     return null;
@@ -38,9 +36,8 @@ export default function Project() {
                 return r.json();
             })
             .then(data => {
-                if (data && !stale) setProject(data);
+                if (data) setProject(data);
             });
-        return () => { stale = true; };
     }, [projectId, lang]);
 
     if (notFound) {
@@ -53,7 +50,7 @@ export default function Project() {
         <>
             <section className="container mx-auto py-12 px-4 md:px-6 lg:px-8">
                 <div
-                    className="border bg-card text-card-foreground shadow-sm flex flex-col xl:flex-row gap-8 md:gap-12 px-4 md:px-6 pt-5 pb-5 rounded-md">
+                    className="border bg-card text-card-foreground shadow-sm flex flex-col xl:flex-row gap-8 md:gap-12 px-4 md:px-6 pt-5 pb-5 rounded-2xl">
                     <div className="flex flex-col w-full">
                         <div className="flex items-start gap-3 mb-5">
                             <h2 className="text-3xl font-bold tracking-tighter text-secondary">{project.nom}</h2>
@@ -65,7 +62,7 @@ export default function Project() {
                                 </span>
                             )}
                         </div>
-                        <div className="rounded-md overflow-hidden border border-border">
+                        <div className="rounded-xl overflow-hidden shadow-sm border border-border/60">
                             <ZoomableImage
                                 src={project.imagePreview}
                                 alt={project.nom}
@@ -92,16 +89,6 @@ export default function Project() {
                             </Link>
                         </div>
                     )}
-                    {project.websiteLink && (
-                        <div className="flex flex-col gap-2">
-                            <h2 className="text-xl font-bold text-secondary">{t("projectDetail.website")}</h2>
-                            <a href={project.websiteLink} target="_blank" rel="noopener noreferrer"
-                               className="flex items-center gap-2 text-foreground break-all">
-                                <Globe className="w-5 h-5"/>
-                                {project.websiteLink}
-                            </a>
-                        </div>
-                    )}
                     <div className="flex flex-col gap-2">
                         <h2 className="text-xl font-bold text-secondary">{t("projectDetail.technologies")}</h2>
                         <div className="flex flex-wrap gap-2">
@@ -111,7 +98,7 @@ export default function Project() {
                             ))}
                         </div>
                     </div>
-                    <Link href="/#projects" className="mt-4 text-primary-foreground hover:underline">
+                    <Link href="/projects" className="mt-4 text-primary-foreground hover:underline">
                         {t("projectDetail.backToProjects")}
                     </Link>
                 </div>

@@ -49,18 +49,5 @@
       "43",
       "44"
     ]
-  },
-  {
-    "id": "4",
-    "nom": "Fondateur",
-    "nom_en": "Founder",
-    "type": "Auto-entrepreneur",
-    "type_en": "Self-employed",
-    "entreprise": "LK Booth",
-    "ville": "Drocourt",
-    "debut": "09/26",
-    "fin": "",
-    "lien": "https://lkbooth.fr/",
-    "competences": []
   }
 ]
