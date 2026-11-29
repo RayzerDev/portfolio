@@ -130,8 +130,8 @@ const s = StyleSheet.create({
     sidebar: {width: '33.5%', backgroundColor: C.cardDark, paddingBottom: 10, minHeight: '100%'},
     sideHeader: {
         backgroundColor: C.accent,
-        paddingTop: 20, paddingBottom: 14, paddingHorizontal: 14,
-        alignItems: 'center', marginBottom: 10.5,
+        paddingTop: 16, paddingBottom: 12, paddingHorizontal: 14,
+        alignItems: 'center', marginBottom: 9,
     },
     avatar: {width: 80, height: 80, borderRadius: 40, marginBottom: 7, borderWidth: 2.2, borderColor: C.white},
     avatarPlaceholder: {
@@ -144,7 +144,7 @@ const s = StyleSheet.create({
     jobTitle: {fontSize: 9.2, color: C.accentXL, textAlign: 'center', letterSpacing: 0.8, textTransform: 'uppercase'},
 
     sidePad: {paddingHorizontal: 13},
-    sSection: {marginBottom: 10},
+    sSection: {marginBottom: 8},
     sTitleRow: {flexDirection: 'row', alignItems: 'center', marginBottom: 4.5},
     sTitleBar: {width: 3, height: 11.5, backgroundColor: C.accent, borderRadius: 1.5, marginRight: 5.5},
     sTitle: {
@@ -154,7 +154,7 @@ const s = StyleSheet.create({
         textTransform: 'uppercase',
         letterSpacing: 0.9
     },
-    divider: {borderBottomWidth: 1, borderBottomColor: C.border, marginBottom: 10},
+    divider: {borderBottomWidth: 1, borderBottomColor: C.border, marginBottom: 8},
 
     // Contact
     contactRow: {flexDirection: 'row', marginBottom: 4.2, alignItems: 'center'},
@@ -186,7 +186,7 @@ const s = StyleSheet.create({
     tagText: {fontSize: 7.6, color: C.accentL, fontFamily: 'Helvetica-Bold'},
 
     // Hobbies & Langues
-    hobbyItem: {marginBottom: 4.2},
+    hobbyItem: {marginBottom: 3.4},
     hobbyRow: {flexDirection: 'row', alignItems: 'center', marginBottom: 0.6},
     hobbyDot: {width: 3.2, height: 3.2, borderRadius: 1.6, backgroundColor: C.accent, marginRight: 4.5},
     hobbyName: {fontSize: 8.6, fontFamily: 'Helvetica-Bold', color: C.fg},
