@@ -278,5 +278,19 @@
     "categorie": "Frameworks",
     "categorie_en": "Frameworks",
     "image": "images/skills/drools.svg"
+  },
+  {
+    "id": "45",
+    "nom": "AWS",
+    "categorie": "DevOps",
+    "categorie_en": "DevOps",
+    "image": "images/skills/aws.svg"
+  },
+  {
+    "id": "46",
+    "nom": "Cloudflare",
+    "categorie": "DevOps",
+    "categorie_en": "DevOps",
+    "image": "images/skills/cloudflare.svg"
   }
 ]
