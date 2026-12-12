@@ -164,7 +164,8 @@
       "24"
     ],
     "nom_en": "TicketMain",
-    "date": "07/2024"
+    "date": "07/2024",
+    "githubLink": "https://github.com/RayzerDev/TicketMain-Front"
   },
   {
     "id": "10",
@@ -183,7 +184,8 @@
       "34"
     ],
     "nom_en": "TicketMain Mobile",
-    "date": "07/2024"
+    "date": "07/2024",
+    "githubLink": "https://github.com/RayzerDev/TicketMainMobile"
   },
   {
     "id": "11",
