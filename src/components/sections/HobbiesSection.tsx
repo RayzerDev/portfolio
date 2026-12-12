@@ -37,7 +37,7 @@ export function HobbiesSection({hobbies}: { hobbies: any[] }) {
                     return (
                         <Card
                             key={hobby.id}
-                            className="group flex flex-col rounded-2xl border border-border/60 bg-card/80 backdrop-blur-sm p-6 shadow-sm hover:shadow-xl hover:border-primary/40 hover:-translate-y-1 transition-all duration-300"
+                            className="reveal group flex flex-col rounded-2xl border border-border/60 bg-card/80 backdrop-blur-sm p-6 shadow-sm hover:shadow-xl hover:border-primary/40 hover:-translate-y-1 transition-all duration-300"
                         >
                             <CardHeader className="items-center text-center p-0 pb-4">
                                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary mb-3 group-hover:scale-110 group-hover:bg-primary/15 transition-all duration-300">

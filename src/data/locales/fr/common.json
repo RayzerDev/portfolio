@@ -14,7 +14,9 @@
     "projects": "Projets",
     "languages": "Langues",
     "passions": "Passions",
-    "contact": "Contact"
+    "contact": "Contact",
+    "skip": "Aller au contenu",
+    "label": "Navigation principale"
   },
   "home": {
     "description": "Étudiant en 2ème année du cycle ingénieur en informatique à l'IMT Nord Europe, en alternance, et fondateur de LK Booth. Découvrez mon parcours, mes compétences ainsi que mes projets.",
@@ -30,7 +32,12 @@
   "projects": {
     "title": "Mes Projets",
     "subtitle": "Une sélection de projets personnels, scolaires et entrepreneuriaux.",
-    "seeProject": "Voir le projet"
+    "seeProject": "Voir le projet",
+    "categories": {
+      "Entrepreneuriat": "Entrepreneuriat",
+      "Projet Personnel": "Projets personnels",
+      "Projet Scolaire": "Projets scolaires"
+    }
   },
   "languages": {
     "title": "Langues",
@@ -63,5 +70,12 @@
     "cvButton": "Télécharger le CV",
     "cvGenerating": "Génération en cours…",
     "cvWithPhoto": "Inclure la photo de profil"
+  },
+  "ui": {
+    "close": "Fermer",
+    "enlarge": "Agrandir",
+    "previous": "Page précédente",
+    "next": "Page suivante",
+    "language": "Langue"
   }
 }

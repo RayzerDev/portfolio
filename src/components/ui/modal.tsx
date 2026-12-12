@@ -4,15 +4,21 @@ import {useEffect} from "react";
 import {createPortal} from "react-dom";
 import {X} from "lucide-react";
 import {cn} from "@/lib/utils";
+import {useDialogFocus} from "@/hooks/useDialogFocus";
+import {useTranslation} from "@/hooks/useTranslation";
 
 interface ModalProps {
     open: boolean;
     onClose: () => void;
+    label?: string;
     children: React.ReactNode;
     className?: string;
 }
 
-export function Modal({open, onClose, children, className}: ModalProps) {
+export function Modal({open, onClose, label, children, className}: ModalProps) {
+    const {t} = useTranslation();
+    const dialogRef = useDialogFocus<HTMLDivElement>(open);
+
     useEffect(() => {
         if (!open) return;
         const onKey = (e: KeyboardEvent) => {
@@ -30,7 +36,10 @@ export function Modal({open, onClose, children, className}: ModalProps) {
 
     return createPortal(
         <div
-            className="fixed inset-0 z-[20000] flex items-end sm:items-center justify-center sm:p-4"
+            ref={dialogRef}
+            tabIndex={-1}
+            aria-label={label}
+            className="outline-none fixed inset-0 z-[20000] flex items-end sm:items-center justify-center sm:p-4"
             aria-modal="true"
             role="dialog"
         >
@@ -52,11 +61,11 @@ export function Modal({open, onClose, children, className}: ModalProps) {
                 <button
                     onClick={onClose}
                     className="absolute right-3 top-3 z-10 flex items-center justify-center w-10 h-10 sm:w-8 sm:h-8 rounded-full bg-muted shadow-sm hover:bg-muted text-muted-foreground hover:text-foreground transition-all"
-                    aria-label="Fermer"
+                    aria-label={t("ui.close")}
                 >
                     <X className="w-4 h-4"/>
                 </button>
-                <div className="overflow-y-auto overscroll-contain">
+                <div className="overflow-y-auto overscroll-contain" tabIndex={0}>
                     {children}
                     {/* Fades the text at the bottom edge on phones, to show that the panel scrolls */}
                     <div className="sticky bottom-0 h-8 bg-gradient-to-t from-card to-transparent pointer-events-none sm:hidden"/>

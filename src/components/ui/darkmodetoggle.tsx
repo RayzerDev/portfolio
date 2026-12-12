@@ -17,7 +17,7 @@ export function ModeToggle() {
     const [mounted, setMounted] = useState(false);
     useEffect(() => setMounted(true), []);
 
-    if (!mounted) return <div className="w-8 h-8"/>;
+    if (!mounted) return <div className="shrink-0 w-8 h-8"/>;
 
     const current: Theme = THEMES.includes(theme as Theme) ? (theme as Theme) : "system";
     const Icon = ICONS[current];
@@ -46,7 +46,7 @@ export function ModeToggle() {
             onClick={handleClick}
             aria-label={actionText}
             title={actionText}
-            className="flex items-center justify-center w-8 h-8 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-all"
+            className="flex items-center justify-center shrink-0 w-8 h-8 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-all"
         >
             <Icon size={15}/>
         </button>

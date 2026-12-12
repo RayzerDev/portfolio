@@ -10,6 +10,7 @@ import {ChevronLeft, ChevronRight, Wrench} from "lucide-react";
 const SKILLS_PER_PAGE = 6;
 
 function CategorySection({category, skills}: { category: string; skills: any[] }) {
+    const {t} = useTranslation();
     const [page, setPage] = useState(1);
     const [direction, setDirection] = useState<'right' | 'left'>('right');
     const totalPages = Math.ceil(skills.length / SKILLS_PER_PAGE);
@@ -30,7 +31,7 @@ function CategorySection({category, skills}: { category: string; skills: any[] }
     };
 
     return (
-        <div className="mb-10">
+        <div className="reveal mb-10">
             <div className="flex items-center justify-between mb-5">
                 <h3 className="text-2xl font-bold tracking-tight text-secondary">{category}</h3>
                 {totalPages > 1 && (
@@ -41,7 +42,7 @@ function CategorySection({category, skills}: { category: string; skills: any[] }
                             className="h-8 w-8"
                             onClick={handlePrev}
                             disabled={page === 1}
-                            aria-label="Previous page"
+                            aria-label={t("ui.previous")}
                         >
                             <ChevronLeft className="w-4 h-4"/>
                         </Button>
@@ -52,7 +53,7 @@ function CategorySection({category, skills}: { category: string; skills: any[] }
                             className="h-8 w-8"
                             onClick={handleNext}
                             disabled={page === totalPages}
-                            aria-label="Next page"
+                            aria-label={t("ui.next")}
                         >
                             <ChevronRight className="w-4 h-4"/>
                         </Button>

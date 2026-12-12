@@ -1,6 +1,24 @@
 /** @type {import('next').NextConfig} */
 
+// Next.js injects inline scripts, hence 'unsafe-inline'; 'unsafe-eval' is only needed by the dev server
+const scriptSrc = `'self' 'unsafe-inline' https://va.vercel-scripts.com${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''}`;
+
 const securityHeaders = [
+    {
+        key: 'Content-Security-Policy',
+        value: [
+            "default-src 'self'",
+            `script-src ${scriptSrc}`,
+            "style-src 'self' 'unsafe-inline'",
+            "img-src 'self' data: blob:",
+            "font-src 'self' data:",
+            "connect-src 'self' https://vitals.vercel-insights.com",
+            "object-src 'none'",
+            "base-uri 'self'",
+            "form-action 'self'",
+            "frame-ancestors 'none'",
+        ].join('; '),
+    },
     {
         key: 'X-Frame-Options',
         value: 'DENY',
@@ -36,6 +54,7 @@ const securityHeaders = [
 ];
 
 const nextConfig = {
+    poweredByHeader: false,
     serverExternalPackages: ['@react-pdf/renderer'],
     turbopack: {
         root: process.cwd(),

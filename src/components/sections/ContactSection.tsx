@@ -93,7 +93,7 @@ export function ContactSection() {
                 {CONTACT_LINKS.map(({icon: Icon, labelKey, value, href}) => (
                     <div
                         key={labelKey}
-                        className="flex items-center gap-4 rounded-xl border border-border/60 bg-card/80 backdrop-blur-sm p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
+                        className="reveal flex items-center gap-4 rounded-xl border border-border/60 bg-card/80 backdrop-blur-sm p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
                     >
                         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10">
                             <Icon className="h-5 w-5 text-primary"/>
@@ -107,7 +107,7 @@ export function ContactSection() {
                                     href={href}
                                     target={href.startsWith("mailto") ? undefined : "_blank"}
                                     rel="noopener noreferrer"
-                                    className="text-sm font-semibold text-foreground hover:text-primary transition-colors truncate block"
+                                    className="text-sm font-semibold text-foreground hover:text-primary transition-colors truncate block py-1 -my-1"
                                 >
                                     {value}
                                 </a>
@@ -120,7 +120,7 @@ export function ContactSection() {
             </div>
 
             {/* ── CV section ── */}
-            <div className="rounded-2xl border border-border/60 bg-card/80 backdrop-blur-sm p-6 sm:p-8 md:p-10 shadow-sm flex flex-col md:flex-row items-center gap-6 md:gap-10">
+            <div className="reveal rounded-2xl border border-border/60 bg-card/80 backdrop-blur-sm p-6 sm:p-8 md:p-10 shadow-sm flex flex-col md:flex-row items-center gap-6 md:gap-10">
                 <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-primary/10">
                     <FileText className="h-7 w-7 text-primary"/>
                 </div>
@@ -141,6 +141,7 @@ export function ContactSection() {
                             <button
                                 type="button"
                                 onClick={() => setCvFormat('classic')}
+                                aria-pressed={cvFormat === 'classic'}
                                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                                     cvFormat === 'classic'
                                         ? 'bg-primary text-primary-foreground shadow-xs'
@@ -152,6 +153,7 @@ export function ContactSection() {
                             <button
                                 type="button"
                                 onClick={() => setCvFormat('ats')}
+                                aria-pressed={cvFormat === 'ats'}
                                 className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                                     cvFormat === 'ats'
                                         ? 'bg-primary text-primary-foreground shadow-xs'

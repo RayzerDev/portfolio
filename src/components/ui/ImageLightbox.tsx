@@ -4,6 +4,8 @@ import {useEffect, useState} from "react";
 import {createPortal} from "react-dom";
 import Image from "next/image";
 import {X, ZoomIn} from "lucide-react";
+import {useDialogFocus} from "@/hooks/useDialogFocus";
+import {useTranslation} from "@/hooks/useTranslation";
 
 interface ImageLightboxProps {
     src: string | null;
@@ -12,7 +14,9 @@ interface ImageLightboxProps {
 }
 
 export function ImageLightbox({src, alt, onClose}: ImageLightboxProps) {
+    const {t} = useTranslation();
     const [mounted, setMounted] = useState(false);
+    const dialogRef = useDialogFocus<HTMLDivElement>(mounted && !!src);
 
     useEffect(() => {
         setMounted(true);
@@ -38,7 +42,9 @@ export function ImageLightbox({src, alt, onClose}: ImageLightboxProps) {
 
     return createPortal(
         <div
-            className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/92 backdrop-blur-lg p-4 sm:p-8 animate-in fade-in duration-200"
+            ref={dialogRef}
+            tabIndex={-1}
+            className="outline-none fixed inset-0 z-[99999] flex items-center justify-center bg-black/90 backdrop-blur-lg p-4 sm:p-8 animate-in fade-in duration-200"
             onClick={(e) => {
                 e.stopPropagation();
                 onClose();
@@ -54,7 +60,7 @@ export function ImageLightbox({src, alt, onClose}: ImageLightboxProps) {
                     onClose();
                 }}
                 className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 flex h-12 w-12 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/30 hover:scale-110 active:scale-95 transition-all duration-150 backdrop-blur-md border border-white/30 shadow-2xl cursor-pointer"
-                aria-label="Fermer"
+                aria-label={t("ui.close")}
             >
                 <X className="h-6 w-6"/>
             </button>
@@ -102,11 +108,13 @@ export function ZoomableImage({
     height?: number;
     onClick?: () => void;
 }) {
+    const {t} = useTranslation();
     return (
-        <div
+        <button
+            type="button"
             onClick={onClick}
-            className="group relative cursor-zoom-in overflow-hidden w-full h-full"
-            title="Cliquer pour agrandir l'image"
+            className="group relative block cursor-zoom-in overflow-hidden w-full h-full"
+            aria-label={`${t("ui.enlarge")} : ${alt}`}
         >
             {fill ? (
                 <Image src={src} alt={alt} fill sizes={sizes} className={className}/>
@@ -116,9 +124,9 @@ export function ZoomableImage({
             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-all duration-200 flex items-center justify-center">
                 <span className="opacity-0 group-hover:opacity-100 transition-all duration-200 transform scale-90 group-hover:scale-100 flex items-center gap-1.5 bg-black/75 text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow-lg backdrop-blur-sm border border-white/20">
                     <ZoomIn className="w-3.5 h-3.5"/>
-                    Agrandir
+                    {t("ui.enlarge")}
                 </span>
             </div>
-        </div>
+        </button>
     );
 }

@@ -79,20 +79,22 @@ export function ProjectModal({projectId, onClose, lang, t}: ProjectModalProps) {
         };
     }, [projectId, lang]);
 
+    const portrait = project?.imagePosition === "top";
+
     return (
         <>
-            <Modal open={!!projectId} onClose={onClose}>
+            <Modal open={!!projectId} onClose={onClose} label={project?.nom} className={portrait ? undefined : "sm:max-w-2xl"}>
                 {loading || !project ? (
                     <ModalSkeleton/>
                 ) : (
-                    <div className="flex flex-col sm:flex-row">
+                    <div className={`flex flex-col ${portrait ? "sm:flex-row" : ""}`}>
                         {/* Image */}
-                        <div className="relative w-full sm:w-[45%] shrink-0 h-40 sm:h-auto sm:min-h-[320px] bg-muted overflow-hidden rounded-t-2xl sm:rounded-tl-2xl sm:rounded-bl-2xl sm:rounded-tr-none">
+                        <div className={`relative w-full shrink-0 h-40 bg-muted overflow-hidden ${portrait ? "sm:w-[45%] sm:h-auto sm:min-h-[320px]" : "sm:h-auto sm:aspect-video max-h-[45dvh]"}`}>
                             <ZoomableImage
                                 src={project.imagePreview}
                                 alt={project.nom}
                                 fill
-                                className={`object-cover ${project.imagePosition === "top" ? "object-[50%_16%] sm:object-top" : ""}`}
+                                className={`object-cover ${portrait ? "object-[50%_16%] sm:object-top" : ""}`}
                                 onClick={() => setLightboxOpen(true)}
                             />
                         </div>

@@ -140,7 +140,7 @@ function TimelineList({children}: { children: React.ReactNode }) {
     return (
         <div className="flex flex-col h-full">
             {items.map((child, i) => (
-                <div key={i} className="flex gap-3 flex-1">
+                <div key={i} className="reveal flex gap-3 flex-1">
                     <div className="flex flex-col items-center">
                         <div className="w-3 h-3 rounded-full bg-primary ring-2 ring-background mt-[18px] shrink-0"/>
                         {i < items.length - 1 && (
@@ -158,7 +158,7 @@ function ProfilePhoto() {
     const [error, setError] = useState(false);
     if (error) return null;
     return (
-        <div className="shrink-0 flex justify-center md:justify-end relative">
+        <div className="animate-fade-in-up [animation-delay:120ms] shrink-0 flex justify-center md:justify-end relative">
             <div className="absolute inset-0 rounded-full bg-primary/20 blur-2xl scale-110 pointer-events-none"/>
             <img
                 src="/api/linkedin-photo"
@@ -212,18 +212,18 @@ export function HomePage({workExperiences, degrees, groupedSkills, groupedProjec
                     <div className="relative overflow-hidden rounded-3xl border border-border/50 bg-card/60 backdrop-blur-sm p-6 sm:p-8 md:p-12 flex flex-col md:flex-row md:items-center gap-8 shadow-2xl">
                         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none"/>
                         <div className="flex-1 relative">
-                            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-secondary">
+                            <h1 className="animate-fade-in-up text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-secondary">
                                 Louis Karamucki
-                                <span className="block h-1 mt-3 w-20 bg-primary rounded-full"/>
+                                <span className="animate-grow-x block h-1 mt-3 w-20 bg-primary rounded-full"/>
                             </h1>
-                            <p className="mt-4 max-w-3xl text-muted-foreground md:text-xl leading-relaxed">
+                            <p className="animate-fade-in-up [animation-delay:60ms] mt-4 max-w-3xl text-muted-foreground md:text-xl leading-relaxed">
                                 {t("home.description")}
                             </p>
-                            <p className="mt-5 inline-flex items-start gap-2.5 rounded-2xl bg-primary/10 px-4 py-2 text-sm md:text-base font-medium text-foreground">
+                            <p className="animate-fade-in-up [animation-delay:120ms] mt-5 inline-flex items-start gap-2.5 rounded-2xl bg-primary/10 px-4 py-2 text-sm md:text-base font-medium text-foreground">
                                 <CalendarIcon className="w-4 h-4 mt-0.5 md:mt-1 shrink-0 text-primary"/>
                                 {t("home.internship")}
                             </p>
-                            <div className="mt-6 flex flex-wrap gap-3">
+                            <div className="animate-fade-in-up [animation-delay:180ms] mt-6 flex flex-wrap gap-3">
                                 <Button asChild size="lg" className="w-full sm:w-auto rounded-lg px-6 font-semibold">
                                     <a href={`/api/cv?lang=${lang}`} target="_blank" rel="noopener noreferrer">
                                         <FileText className="w-4 h-4 mr-2"/>

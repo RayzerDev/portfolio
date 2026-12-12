@@ -14,7 +14,9 @@
     "projects": "Projects",
     "languages": "Languages",
     "passions": "Hobbies",
-    "contact": "Contact"
+    "contact": "Contact",
+    "skip": "Skip to content",
+    "label": "Main navigation"
   },
   "home": {
     "description": "Second-year engineering student in computer science at IMT Nord Europe, on a work-study program, and founder of LK Booth. Discover my background, skills, and projects.",
@@ -30,7 +32,12 @@
   "projects": {
     "title": "My Projects",
     "subtitle": "A selection of personal, school and business projects.",
-    "seeProject": "See project"
+    "seeProject": "See project",
+    "categories": {
+      "Entrepreneurship": "Entrepreneurship",
+      "Personal Project": "Personal Projects",
+      "School Project": "School Projects"
+    }
   },
   "languages": {
     "title": "Languages",
@@ -63,5 +70,12 @@
     "cvButton": "Download Resume",
     "cvGenerating": "Generating…",
     "cvWithPhoto": "Include profile photo"
+  },
+  "ui": {
+    "close": "Close",
+    "enlarge": "Enlarge",
+    "previous": "Previous page",
+    "next": "Next page",
+    "language": "Language"
   }
 }

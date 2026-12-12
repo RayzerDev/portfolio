@@ -35,11 +35,11 @@ export function Header() {
 
     const [activeSection, setActiveSection] = useState<string>("home");
 
-    const navRef = useRef<HTMLDivElement>(null);
+    const navRef = useRef<HTMLElement>(null);
     const itemRefs = useRef<(HTMLAnchorElement | null)[]>([]);
     const [pill, setPill] = useState<{left: number; width: number} | null>(null);
 
-    const mobileNavRef = useRef<HTMLDivElement>(null);
+    const mobileNavRef = useRef<HTMLElement>(null);
     const mobileItemRefs = useRef<(HTMLAnchorElement | null)[]>([]);
     const [mobilePill, setMobilePill] = useState<{left: number; width: number} | null>(null);
 
@@ -82,7 +82,7 @@ export function Header() {
                 setTimeout(() => {
                     const el = document.getElementById(targetId);
                     if (el) {
-                        el.scrollIntoView({ behavior: "smooth" });
+                        el.scrollIntoView();
                         setActiveSection(targetId);
                     }
                 }, 100);
@@ -136,7 +136,7 @@ export function Header() {
             e.preventDefault();
             const element = document.getElementById(id);
             if (element) {
-                element.scrollIntoView({ behavior: "smooth" });
+                element.scrollIntoView();
                 window.history.replaceState(null, "", `#${id}`);
                 setActiveSection(id);
             }
@@ -148,7 +148,7 @@ export function Header() {
 
             {/* ── Mobile : un seul pill tout-en-un ── */}
             <div className={`pointer-events-auto flex md:hidden max-w-full items-center gap-0.5 rounded-full px-1.5 py-1 ${glassClass}`}>
-                <div ref={mobileNavRef} className="relative flex items-center">
+                <nav ref={mobileNavRef} aria-label={t("nav.label")} className="relative flex items-center">
                     {mobilePill && (
                         <span
                             aria-hidden
@@ -167,15 +167,16 @@ export function Header() {
                             onClick={(e) => handleNavClick(e, item.id)}
                             ref={el => { mobileItemRefs.current[i] = el; }}
                             prefetch={false}
+                            aria-current={i === activeIndex ? "true" : undefined}
                             aria-label={t(item.tKey)}
-                            className={`relative z-10 flex items-center justify-center px-2 py-2 rounded-full transition-colors ${
+                            className={`relative z-10 flex items-center justify-center px-1.5 min-[360px]:px-2 py-2 rounded-full transition-colors ${
                                 i === activeIndex ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                             }`}
                         >
                             <item.Icon size={16} strokeWidth={i === activeIndex ? 2.2 : 1.8}/>
                         </Link>
                     ))}
-                </div>
+                </nav>
                 <Sep/>
                 <LanguageSwitcher/>
                 <ModeToggle/>
@@ -183,7 +184,7 @@ export function Header() {
 
             {/* ── Desktop : nav pill centré ── */}
             <div className={`pointer-events-auto hidden md:flex items-center gap-1 rounded-full px-2 py-1.5 ${glassClass}`}>
-                <div ref={navRef} className="relative flex items-center">
+                <nav ref={navRef} aria-label={t("nav.label")} className="relative flex items-center">
                     {pill && (
                         <span
                             aria-hidden
@@ -202,6 +203,7 @@ export function Header() {
                             onClick={(e) => handleNavClick(e, item.id)}
                             ref={el => {itemRefs.current[i] = el;}}
                             prefetch={false}
+                            aria-current={i === activeIndex ? "true" : undefined}
                             className={`group relative z-10 flex flex-col items-center justify-center gap-0.5 px-2.5 py-1.5 rounded-full transition-colors ${
                                 i === activeIndex ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                             }`}
@@ -214,7 +216,7 @@ export function Header() {
                             </span>
                         </Link>
                     ))}
-                </div>
+                </nav>
             </div>
 
             {/* ── Desktop : controls pill droite ── */}

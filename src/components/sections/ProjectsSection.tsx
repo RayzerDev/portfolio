@@ -96,7 +96,7 @@ function ProjectCard({projet, lang, t, onSelect}: {
                             href={projet.websiteLink}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
+                            className="flex items-center gap-1.5 py-1.5 -my-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
                         >
                             <Globe className="w-3.5 h-3.5"/>
                             {t("projectDetail.website")}
@@ -107,7 +107,7 @@ function ProjectCard({projet, lang, t, onSelect}: {
                             href={projet.githubLink}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors hover:scale-105 active:scale-95 duration-150"
+                            className="flex items-center gap-1.5 py-1.5 -my-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors hover:scale-105 active:scale-95 duration-150"
                             onClick={e => e.stopPropagation()}
                         >
                             <Github className="w-3.5 h-3.5"/>
@@ -117,7 +117,8 @@ function ProjectCard({projet, lang, t, onSelect}: {
                 </div>
                 <button
                     onClick={() => onSelect(projet.id)}
-                    className="flex items-center gap-1 text-xs font-medium text-primary hover:text-primary/80 transition-all hover:translate-x-0.5 active:scale-95 cursor-pointer"
+                    aria-label={`${t("projects.seeProject")} : ${projet.nom}`}
+                    className="flex items-center gap-1 py-1.5 -my-1.5 text-xs font-medium text-primary hover:text-primary/80 transition-all hover:translate-x-0.5 active:scale-95 cursor-pointer"
                 >
                     <ExternalLink className="w-3.5 h-3.5"/>
                     {t("projects.seeProject")}
@@ -154,10 +155,10 @@ function CategorySection({categorie, projets, t, lang, onSelectProject}: {
     };
 
     return (
-        <div className="mb-12">
+        <div className="reveal mb-12">
             <div className="flex items-center justify-between mb-5">
                 <div className="flex items-center gap-3">
-                    <h3 className="text-xl sm:text-2xl font-bold text-secondary">{categorie}</h3>
+                    <h3 className="text-xl sm:text-2xl font-bold text-secondary">{t(`projects.categories.${categorie}`)}</h3>
                     <span className="rounded-full bg-primary/10 text-primary px-2.5 py-0.5 text-xs font-semibold tabular-nums">
                         {projets.length}
                     </span>
@@ -170,7 +171,7 @@ function CategorySection({categorie, projets, t, lang, onSelectProject}: {
                             className="h-8 w-8 active:scale-95 transition-transform"
                             onClick={handlePrev}
                             disabled={page === 1}
-                            aria-label="Previous projects"
+                            aria-label={t("ui.previous")}
                         >
                             <ChevronLeft className="w-4 h-4"/>
                         </Button>
@@ -181,7 +182,7 @@ function CategorySection({categorie, projets, t, lang, onSelectProject}: {
                             className="h-8 w-8 active:scale-95 transition-transform"
                             onClick={handleNext}
                             disabled={page === totalPages}
-                            aria-label="Next projects"
+                            aria-label={t("ui.next")}
                         >
                             <ChevronRight className="w-4 h-4"/>
                         </Button>
