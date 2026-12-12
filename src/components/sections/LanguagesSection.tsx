@@ -35,7 +35,7 @@ export function LanguagesSection() {
     return (
         <section id="languages" className="scroll-mt-24 mb-16 md:mb-24">
             <div className="flex items-center gap-3 mb-8">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                     <Globe className="h-5 w-5"/>
                 </div>
                 <div>

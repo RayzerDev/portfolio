@@ -1,4 +1,13 @@
 {
+  "meta": {
+    "title": "Louis Karamucki · Software developer & founder of LK Booth",
+    "description": "Portfolio of Louis Karamucki, computer science engineering student at IMT Nord Europe on a work-study program. Looking for a software internship in summer 2027."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "This page does not exist or has been moved.",
+    "back": "Back to home"
+  },
   "nav": {
     "home": "Home",
     "skills": "Skills",
@@ -9,6 +18,7 @@
   },
   "home": {
     "description": "Second-year engineering student in computer science at IMT Nord Europe, on a work-study program, and founder of LK Booth. Discover my background, skills, and projects.",
+    "internship": "Looking for a software internship from June 21 to October 1, 2027",
     "workExperiences": "Experience",
     "degrees": "Education",
     "present": "In progress"

@@ -87,18 +87,18 @@ export function ProjectModal({projectId, onClose, lang, t}: ProjectModalProps) {
                 ) : (
                     <div className="flex flex-col sm:flex-row">
                         {/* Image */}
-                        <div className="relative w-full sm:w-[45%] shrink-0 aspect-video sm:aspect-auto sm:min-h-[320px] bg-muted overflow-hidden rounded-t-2xl sm:rounded-tl-2xl sm:rounded-bl-2xl sm:rounded-tr-none">
+                        <div className="relative w-full sm:w-[45%] shrink-0 h-40 sm:h-auto sm:min-h-[320px] bg-muted overflow-hidden rounded-t-2xl sm:rounded-tl-2xl sm:rounded-bl-2xl sm:rounded-tr-none">
                             <ZoomableImage
                                 src={project.imagePreview}
                                 alt={project.nom}
                                 fill
-                                className={`object-cover ${project.imagePosition === "top" ? "object-top" : ""}`}
+                                className={`object-cover ${project.imagePosition === "top" ? "object-[50%_16%] sm:object-top" : ""}`}
                                 onClick={() => setLightboxOpen(true)}
                             />
                         </div>
 
                     {/* Content */}
-                    <div className="flex flex-col gap-5 p-6 sm:p-7 flex-1 min-w-0">
+                    <div className="flex flex-col gap-4 sm:gap-5 p-5 pb-2 sm:p-7 flex-1 min-w-0">
                         {/* Badges */}
                         <div className="flex flex-wrap items-center gap-2">
                             {project.category && (

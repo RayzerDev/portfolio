@@ -41,7 +41,7 @@ export function Modal({open, onClose, children, className}: ModalProps) {
             />
             {/* Panel */}
             <div className={cn(
-                "relative z-10 w-full sm:max-w-4xl max-h-[92dvh] sm:max-h-[85vh] overflow-y-auto",
+                "relative z-10 w-full sm:max-w-4xl max-h-[94dvh] sm:max-h-[85vh] flex flex-col overflow-hidden",
                 "rounded-t-2xl sm:rounded-2xl",
                 "bg-card/95 backdrop-blur-xl",
                 "border border-border/60",
@@ -51,12 +51,16 @@ export function Modal({open, onClose, children, className}: ModalProps) {
             )}>
                 <button
                     onClick={onClose}
-                    className="absolute right-3 top-3 z-10 flex items-center justify-center w-8 h-8 rounded-full bg-muted/80 hover:bg-muted text-muted-foreground hover:text-foreground transition-all"
+                    className="absolute right-3 top-3 z-10 flex items-center justify-center w-10 h-10 sm:w-8 sm:h-8 rounded-full bg-muted shadow-sm hover:bg-muted text-muted-foreground hover:text-foreground transition-all"
                     aria-label="Fermer"
                 >
                     <X className="w-4 h-4"/>
                 </button>
-                {children}
+                <div className="overflow-y-auto overscroll-contain">
+                    {children}
+                    {/* Fades the text at the bottom edge on phones, to show that the panel scrolls */}
+                    <div className="sticky bottom-0 h-8 bg-gradient-to-t from-card to-transparent pointer-events-none sm:hidden"/>
+                </div>
             </div>
         </div>,
         document.body

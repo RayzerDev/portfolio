@@ -75,7 +75,7 @@ export function ContactSection() {
     return (
         <section id="contact" className="scroll-mt-24 mb-16 md:mb-24">
             <div className="flex items-center gap-3 mb-8">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                     <Mail className="h-5 w-5"/>
                 </div>
                 <div>
@@ -112,7 +112,7 @@ export function ContactSection() {
                                     {value}
                                 </a>
                             ) : (
-                                <p className="text-sm font-semibold text-foreground truncate">{value}</p>
+                                <p className="text-sm font-semibold text-foreground break-words">{value}</p>
                             )}
                         </div>
                     </div>
@@ -137,7 +137,7 @@ export function ContactSection() {
                         <span className="text-xs font-medium text-muted-foreground mr-1">
                             {t("contact.cvFormatLabel")}
                         </span>
-                        <div className="inline-flex rounded-xl bg-background/80 p-1 border border-border/60 shadow-xs">
+                        <div className="flex w-full flex-col sm:w-auto sm:flex-row rounded-xl bg-background/80 p-1 border border-border/60 shadow-xs">
                             <button
                                 type="button"
                                 onClick={() => setCvFormat('classic')}
@@ -152,7 +152,7 @@ export function ContactSection() {
                             <button
                                 type="button"
                                 onClick={() => setCvFormat('ats')}
-                                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                                className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                                     cvFormat === 'ats'
                                         ? 'bg-primary text-primary-foreground shadow-xs'
                                         : 'text-muted-foreground hover:text-foreground'

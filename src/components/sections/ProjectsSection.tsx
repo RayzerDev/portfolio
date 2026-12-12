@@ -4,7 +4,7 @@ import Image from "next/image";
 import {Skeleton} from "@/components/ui/skeleton";
 import {Button} from "@/components/ui/button";
 import {Briefcase, CalendarIcon, ChevronLeft, ChevronRight, ExternalLink, Github, Globe} from "lucide-react";
-import {useEffect, useState} from "react";
+import {useState} from "react";
 import {useTranslation} from "@/hooks/useTranslation";
 import {ProjectModal} from "@/components/ProjectModal";
 
@@ -43,28 +43,6 @@ function ProjectImage({src, alt, date, lang, position}: { src: string; alt: stri
     );
 }
 
-function ProjectCardSkeleton() {
-    return (
-        <div className="rounded-2xl border border-border/60 bg-card overflow-hidden flex flex-col">
-            <Skeleton className="w-full aspect-video rounded-none"/>
-            <div className="p-5 flex flex-col gap-3 flex-1">
-                <Skeleton className="h-5 w-3/4"/>
-                <Skeleton className="h-4 w-full"/>
-                <Skeleton className="h-4 w-2/3"/>
-                <div className="flex gap-2 mt-1">
-                    <Skeleton className="h-5 w-16 rounded-full"/>
-                    <Skeleton className="h-5 w-16 rounded-full"/>
-                    <Skeleton className="h-5 w-16 rounded-full"/>
-                </div>
-            </div>
-            <div className="px-5 pb-4 flex justify-between items-center border-t border-border/40 pt-3">
-                <Skeleton className="h-4 w-20"/>
-                <Skeleton className="h-4 w-24"/>
-            </div>
-        </div>
-    );
-}
-
 function ProjectCard({projet, lang, t, onSelect}: {
     projet: any;
     lang: string;
@@ -84,7 +62,7 @@ function ProjectCard({projet, lang, t, onSelect}: {
                 <h4 className="font-semibold text-base text-foreground leading-snug group-hover:text-primary transition-colors">
                     {projet.nom}
                 </h4>
-                <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">
+                <p className="text-sm text-muted-foreground sm:line-clamp-2 leading-relaxed">
                     {projet.shortDescription}
                 </p>
                 {/* Skill chips */}
@@ -179,7 +157,7 @@ function CategorySection({categorie, projets, t, lang, onSelectProject}: {
         <div className="mb-12">
             <div className="flex items-center justify-between mb-5">
                 <div className="flex items-center gap-3">
-                    <h3 className="text-2xl font-bold text-secondary">{categorie}</h3>
+                    <h3 className="text-xl sm:text-2xl font-bold text-secondary">{categorie}</h3>
                     <span className="rounded-full bg-primary/10 text-primary px-2.5 py-0.5 text-xs font-semibold tabular-nums">
                         {projets.length}
                     </span>
@@ -226,35 +204,14 @@ function CategorySection({categorie, projets, t, lang, onSelectProject}: {
     );
 }
 
-export function ProjectsSection() {
+export function ProjectsSection({groupedProjects}: { groupedProjects: Record<string, any[]> }) {
     const {t, lang} = useTranslation();
-    const [groupedProjects, setGroupedProjects] = useState<Record<string, any[]>>({});
-    const [loading, setLoading] = useState(true);
     const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
-
-    useEffect(() => {
-        let active = true;
-        setLoading(true);
-        fetch(`/api/projects?lang=${lang}`)
-            .then(r => r.json())
-            .then(data => {
-                if (active) {
-                    setGroupedProjects(data);
-                    setLoading(false);
-                }
-            })
-            .catch(() => {
-                if (active) setLoading(false);
-            });
-        return () => {
-            active = false;
-        };
-    }, [lang]);
 
     return (
         <section id="projects" className="scroll-mt-24 mb-16 md:mb-24">
             <div className="flex items-center gap-3 mb-8">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                     <Briefcase className="h-5 w-5"/>
                 </div>
                 <div>
@@ -267,29 +224,16 @@ export function ProjectsSection() {
                 </div>
             </div>
 
-            {loading ? (
-                <div className="flex flex-col gap-8">
-                    {[1, 2].map((cat) => (
-                        <div key={cat} className="mb-6">
-                            <Skeleton className="h-7 w-48 mb-5"/>
-                            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                                {[1, 2, 3].map((i) => <ProjectCardSkeleton key={i}/>)}
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            ) : (
-                Object.entries(groupedProjects).map(([categorie, projets]) => (
-                    <CategorySection
-                        key={categorie}
-                        categorie={categorie}
-                        projets={projets}
-                        t={t}
-                        lang={lang}
-                        onSelectProject={setSelectedProjectId}
-                    />
-                ))
-            )}
+            {Object.entries(groupedProjects).map(([categorie, projets]) => (
+                <CategorySection
+                    key={categorie}
+                    categorie={categorie}
+                    projets={projets}
+                    t={t}
+                    lang={lang}
+                    onSelectProject={setSelectedProjectId}
+                />
+            ))}
 
             <ProjectModal
                 projectId={selectedProjectId}

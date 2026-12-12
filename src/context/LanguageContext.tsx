@@ -1,29 +1,12 @@
 "use client";
 
-import React, {createContext, useContext, useEffect, useState} from "react";
-
-type Lang = "fr" | "en";
+import React, {createContext, useContext} from "react";
+import {useRouter} from "next/navigation";
+import type {Lang} from "@/lib/lang";
 
 interface LanguageContextType {
     lang: Lang;
     setLang: (lang: Lang) => void;
-}
-
-function detectSystemLanguage(): Lang {
-    if (typeof window === "undefined" || !navigator?.language) return "fr";
-    const navLang = (navigator.languages?.[0] || navigator.language).toLowerCase();
-    return navLang.startsWith("fr") ? "fr" : "en";
-}
-
-function getInitialLanguage(): Lang {
-    if (typeof window === "undefined") return "fr";
-    try {
-        const stored = localStorage.getItem("lang") as Lang | null;
-        if (stored === "fr" || stored === "en") return stored;
-        return detectSystemLanguage();
-    } catch {
-        return "fr";
-    }
 }
 
 const LanguageContext = createContext<LanguageContextType>({
@@ -32,25 +15,13 @@ const LanguageContext = createContext<LanguageContextType>({
     },
 });
 
-export function LanguageProvider({children}: { children: React.ReactNode }) {
-    const [lang, setLangState] = useState<Lang>(getInitialLanguage);
+export function LanguageProvider({lang, children}: { lang: Lang; children: React.ReactNode }) {
+    const router = useRouter();
 
-    useEffect(() => {
-        const current = getInitialLanguage();
-        if (current !== lang) {
-            setLangState(current);
-        }
-        if (typeof document !== "undefined") {
-            document.documentElement.lang = current;
-        }
-    }, [lang]);
-
+    // The server renders texts and data in the saved language, so a refresh switches everything at once
     const setLang = (newLang: Lang) => {
-        setLangState(newLang);
-        localStorage.setItem("lang", newLang);
-        if (typeof document !== "undefined") {
-            document.documentElement.lang = newLang;
-        }
+        document.cookie = `lang=${newLang}; path=/; max-age=31536000; SameSite=Lax`;
+        router.refresh();
     };
 
     return (

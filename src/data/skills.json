@@ -1,5 +1,12 @@
 [
   {
+    "id": "12",
+    "nom": "Java",
+    "categorie": "Langages",
+    "categorie_en": "Languages",
+    "image": "images/skills/20231207092028.png"
+  },
+  {
     "id": "3",
     "nom": "HTML",
     "categorie": "Langages",
@@ -26,13 +33,6 @@
     "categorie": "Langages",
     "categorie_en": "Languages",
     "image": "images/skills/20231229104228.png"
-  },
-  {
-    "id": "12",
-    "nom": "Java",
-    "categorie": "Langages",
-    "categorie_en": "Languages",
-    "image": "images/skills/20231207092028.png"
   },
   {
     "id": "13",

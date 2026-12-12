@@ -6,31 +6,47 @@ import {ThemeProvider} from "next-themes";
 import {SpeedInsights} from "@vercel/speed-insights/next";
 import {LanguageProvider} from "@/context/LanguageContext";
 import {Header} from "@/components/Header";
+import {getRequestLang} from "@/lib/lang";
+import fr from "@/data/locales/fr/common.json";
+import en from "@/data/locales/en/common.json";
 
 const inter = Inter({subsets: ["latin"]});
 
-export const metadata: Metadata = {
-    title: "Louis Karamucki · Développeur logiciel & fondateur de LK Booth",
-    description: "Portfolio de Louis Karamucki (RayzerDev) : étudiant ingénieur en informatique à l'IMT Nord Europe en alternance, et fondateur de LK Booth, location de photobooth dans le Nord et le Pas-de-Calais.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+    const {title, description} = (await getRequestLang()) === "en" ? en.meta : fr.meta;
+    return {
+        title,
+        description,
+        // Link previews stay in English: crawlers send no language and the links go to English-speaking recruiters
+        openGraph: {
+            type: "website",
+            siteName: "Louis Karamucki",
+            title: en.meta.title,
+            description: en.meta.description,
+        },
+        twitter: {card: "summary_large_image"},
+    };
+}
 
-export default function RootLayout({
+export default async function RootLayout({
                                        children,
                                    }: Readonly<{
     children: React.ReactNode;
 }>) {
+    const lang = await getRequestLang();
+
     return (
-        <html lang="fr" suppressHydrationWarning>
-        <body suppressHydrationWarning>
+        <html lang={lang} suppressHydrationWarning>
+        <body className={inter.className} suppressHydrationWarning>
         <ThemeProvider
             attribute="class"
             defaultTheme="system"
             enableSystem
         >
-            <LanguageProvider>
+            <LanguageProvider lang={lang}>
                 <div className="flex flex-col min-h-[100dvh]">
                     <Header/>
-                    <main className={`${inter.className} pt-24`}>{children}</main>
+                    <main className="pt-24">{children}</main>
                 </div>
             </LanguageProvider>
         </ThemeProvider>

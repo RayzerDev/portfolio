@@ -1,4 +1,13 @@
 {
+  "meta": {
+    "title": "Louis Karamucki · Développeur logiciel & fondateur de LK Booth",
+    "description": "Portfolio de Louis Karamucki (RayzerDev) : étudiant ingénieur en informatique à l'IMT Nord Europe en alternance, et fondateur de LK Booth, location de photobooth dans le Nord et le Pas-de-Calais."
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "description": "Cette page n'existe pas ou a été déplacée.",
+    "back": "Retour à l'accueil"
+  },
   "nav": {
     "home": "Accueil",
     "skills": "Compétences",
@@ -9,6 +18,7 @@
   },
   "home": {
     "description": "Étudiant en 2ème année du cycle ingénieur en informatique à l'IMT Nord Europe, en alternance, et fondateur de LK Booth. Découvrez mon parcours, mes compétences ainsi que mes projets.",
+    "internship": "Recherche un stage en développement logiciel du 21 juin au 1er octobre 2027",
     "workExperiences": "Expériences",
     "degrees": "Diplômes",
     "present": "En cours"

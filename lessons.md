@@ -8,6 +8,8 @@
 - Keep the current rounded-card design of `main`; do not reapply the strict-grid redesign (commits `91d4252` and `14940b3`) without an explicit request. Why: the user disliked it once it was live.
 - Show a design change in screenshots or a preview and get approval before pushing it to `main`. Why: the redesign was pushed to production, then reverted.
 
+- Check every UI change at 320, 375 and 768 px, including the open project modal scrolled to its end, before showing it. Why: the user spotted cropped text in the mobile modal.
+
 ## Structure
 - Keep the site one-page: add new content as a section component in `src/components/sections/` rendered from `src/app/page.tsx`, with an `id` and `scroll-mt-24`. Why: the user asked for a one-page site; the header nav scrolls to section ids.
 - Keep LK Booth discreet, with no big featured block. Why: the user asked for it not to be over-promoted.
