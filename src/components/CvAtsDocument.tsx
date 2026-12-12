@@ -1,3 +1,4 @@
+import {isFutureDate} from '@/lib/utils';
 import React from 'react';
 import { Document, Link, Page, StyleSheet, Text, View } from '@react-pdf/renderer';
 
@@ -290,7 +291,7 @@ export const CvAtsDocument: React.FC<CvAtsDocumentProps> = ({
         frLang: 'French (Native)',
         enLang: 'English (TOEIC 710 · B2 Working Proficiency)',
         location: 'Nord-Pas-de-Calais, France',
-        present: 'Present',
+        present: 'Present', expected: '(expected)',
     } : {
         defaultJob: 'Développeur Logiciel',
         defaultTagline: 'Étudiant en cycle ingénieur informatique à IMT Nord Europe (en alternance). Passionné par le génie logiciel, le développement web full-stack et les architectures logicielles modernes.',
@@ -308,7 +309,7 @@ export const CvAtsDocument: React.FC<CvAtsDocumentProps> = ({
         frLang: 'Français (Langue maternelle)',
         enLang: 'Anglais (TOEIC 710 · Niveau B2 opérationnel)',
         location: 'Nord-Pas-de-Calais, France',
-        present: "Aujourd'hui",
+        present: "Aujourd'hui", expected: '(prévu)',
     };
 
     const targetTitle = customTitle || L.defaultJob;
@@ -370,7 +371,7 @@ export const CvAtsDocument: React.FC<CvAtsDocumentProps> = ({
                                     {e.nom} – <Text style={{ fontFamily: 'Helvetica', color: C.muted }}>{e.entreprise} ({e.ville})</Text>
                                 </Text>
                                 <Text style={styles.itemDates}>
-                                    {fmtDate(e.debut, lang)} – {fmtDate(e.fin, lang) || L.present}
+                                    {fmtDate(e.debut, lang)} – {e.fin && !isFutureDate(e.fin) ? fmtDate(e.fin, lang) : L.present}
                                 </Text>
                             </View>
                             <Text style={styles.itemSub}>{e.type}</Text>
@@ -400,7 +401,7 @@ export const CvAtsDocument: React.FC<CvAtsDocumentProps> = ({
                                     {d.nom} – <Text style={{ fontFamily: 'Helvetica', color: C.muted }}>{d.ecole} ({d.ville})</Text>
                                 </Text>
                                 <Text style={styles.itemDates}>
-                                    {fmtDate(d.debut, lang)} – {fmtDate(d.fin, lang)}
+                                    {fmtDate(d.debut, lang)} – {fmtDate(d.fin, lang)}{isFutureDate(d.fin) ? ` ${L.expected}` : ''}
                                 </Text>
                             </View>
                             {d.description && (

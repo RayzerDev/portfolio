@@ -1,3 +1,4 @@
+import {isFutureDate} from '@/lib/utils';
 import React from 'react';
 import {Circle, Document, Image, Line, Link, Page, Path, Rect, StyleSheet, Svg, Text, View} from '@react-pdf/renderer';
 
@@ -295,14 +296,14 @@ const CvDocument: React.FC<CvDocumentProps> = ({
         exp: 'Expériences Professionnelles', edu: 'Formation',
         proj: 'Projets', perso: 'Personnels', school: 'Scolaires',
         skills: 'Compétences', hobbies: "Centres d'Intérêt", lieu: 'Lieu',
-        langues: 'Langues', present: "Aujourd'hui",
+        langues: 'Langues', present: "Aujourd'hui", expected: '(prévu)',
     } : {
         job: 'Software Developer',
         tagline: 'Engineering student in computer science at IMT Nord Europe, on a work-study at Lenrek Informatique, and founder of LK Booth.',
         exp: 'Work Experiences', edu: 'Education',
         proj: 'Projects', perso: 'Personal', school: 'School',
         skills: 'Skills', hobbies: 'Hobbies', lieu: 'Location',
-        langues: 'Languages', present: 'Present',
+        langues: 'Languages', present: 'Present', expected: '(expected)',
     };
 
     const displayTagline = customDescription || L.tagline;
@@ -448,7 +449,7 @@ const CvDocument: React.FC<CvDocumentProps> = ({
                                     <View style={s.cardHeader}>
                                         <Text style={s.cardTitle}>{e.nom}</Text>
                                         <Text
-                                            style={s.cardDate}>{fmtDate(e.debut, lang)} – {fmtDate(e.fin, lang) || L.present}</Text>
+                                            style={s.cardDate}>{fmtDate(e.debut, lang)} – {e.fin && !isFutureDate(e.fin) ? fmtDate(e.fin, lang) : L.present}</Text>
                                     </View>
                                     <View style={s.cardMeta}>
                                         <Text style={s.cardSub}>{e.entreprise} · {e.ville}</Text>
@@ -474,7 +475,7 @@ const CvDocument: React.FC<CvDocumentProps> = ({
                                     <View style={s.cardHeader}>
                                         <Text style={s.cardTitle}>{d.nom}</Text>
                                         <Text
-                                            style={s.cardDate}>{fmtDate(d.debut, lang)} – {fmtDate(d.fin, lang)}</Text>
+                                            style={s.cardDate}>{fmtDate(d.debut, lang)} – {fmtDate(d.fin, lang)}{isFutureDate(d.fin) ? ` ${L.expected}` : ''}</Text>
                                     </View>
                                     <View style={s.cardMeta}>
                                         <Text style={s.cardSub}>{d.ecole} · {d.ville}</Text>
