@@ -147,7 +147,7 @@ export function Header() {
         <header className="fixed top-4 left-0 right-0 z-[10000] px-4 flex items-start justify-center pointer-events-none">
 
             {/* ── Mobile : un seul pill tout-en-un ── */}
-            <div className={`pointer-events-auto flex md:hidden items-center gap-0.5 rounded-full px-2 py-1.5 ${glassClass}`}>
+            <div className={`pointer-events-auto flex md:hidden max-w-full items-center gap-0.5 rounded-full px-1.5 py-1 ${glassClass}`}>
                 <div ref={mobileNavRef} className="relative flex items-center">
                     {mobilePill && (
                         <span
@@ -167,16 +167,12 @@ export function Header() {
                             onClick={(e) => handleNavClick(e, item.id)}
                             ref={el => { mobileItemRefs.current[i] = el; }}
                             prefetch={false}
-                            className={`group relative z-10 flex flex-col items-center justify-center gap-0.5 px-2.5 py-1.5 rounded-full transition-colors ${
+                            aria-label={t(item.tKey)}
+                            className={`relative z-10 flex items-center justify-center px-2 py-2 rounded-full transition-colors ${
                                 i === activeIndex ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                             }`}
                         >
                             <item.Icon size={16} strokeWidth={i === activeIndex ? 2.2 : 1.8}/>
-                            <span className={`text-[10px] font-medium leading-none transition-opacity duration-150 ${
-                                i === activeIndex ? "opacity-100" : "opacity-0 group-hover:opacity-60"
-                            }`}>
-                                {t(item.tKey)}
-                            </span>
                         </Link>
                     ))}
                 </div>

@@ -57,12 +57,16 @@ function TimelineCard({entry, lang, presentLabel}: { entry: TimelineEntry; lang:
                         </span>
                     )}
                 </div>
-                <p className="text-sm text-muted-foreground mt-1 flex items-center gap-1">
-                    <Building className="w-3.5 h-3.5 shrink-0"/>
-                    {entry.subtitle}
+                <p className="text-sm text-muted-foreground mt-1 flex flex-wrap items-center gap-x-1 gap-y-0.5">
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                        <Building className="w-3.5 h-3.5 shrink-0"/>
+                        {entry.subtitle}
+                    </span>
                     <span className="text-border mx-0.5">·</span>
-                    <MapPin className="w-3.5 h-3.5 shrink-0"/>
-                    {entry.location}
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                        <MapPin className="w-3.5 h-3.5 shrink-0"/>
+                        {entry.location}
+                    </span>
                 </p>
                 {entry.description && (
                     <p className="text-xs text-muted-foreground mt-2.5 leading-relaxed">
@@ -100,12 +104,16 @@ function DegreeCard({entry, lang, presentLabel}: { entry: TimelineEntry; lang: s
                         </span>
                     )}
                 </div>
-                <p className="text-sm text-muted-foreground mt-1 flex items-center gap-1">
-                    <School className="w-3.5 h-3.5 shrink-0"/>
-                    {entry.subtitle}
+                <p className="text-sm text-muted-foreground mt-1 flex flex-wrap items-center gap-x-1 gap-y-0.5">
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                        <School className="w-3.5 h-3.5 shrink-0"/>
+                        {entry.subtitle}
+                    </span>
                     <span className="text-border mx-0.5">·</span>
-                    <MapPin className="w-3.5 h-3.5 shrink-0"/>
-                    {entry.location}
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                        <MapPin className="w-3.5 h-3.5 shrink-0"/>
+                        {entry.location}
+                    </span>
                 </p>
                 {entry.description && (
                     <p className="text-xs text-muted-foreground mt-2.5 leading-relaxed">
