@@ -23,12 +23,12 @@ export function LanguagesSection() {
             id: "en",
             flag: "/images/skills/gb.svg",
             name: lang === "fr" ? "Anglais" : "English",
-            badge: "TOEIC 710 · B2",
+            badge: "TOEIC 825 · B2",
             badgeVariant: "primary" as const,
             level: lang === "fr" ? "Niveau B2 opérationnel" : "Working proficiency B2",
             description: lang === "fr"
-                ? "Certification officielle TOEIC obtenue avec 710 points (Niveau B2). Capacité à évoluer dans un environnement professionnel international et technique."
-                : "Official TOEIC certification with 710 points (B2 level). Able to collaborate in an international technical and professional workplace.",
+                ? "Certification officielle TOEIC obtenue avec 825 points (Niveau B2). Capacité à évoluer dans un environnement professionnel international et technique."
+                : "Official TOEIC certification with 825 points (B2 level). Able to collaborate in an international technical and professional workplace.",
         },
     ];
 

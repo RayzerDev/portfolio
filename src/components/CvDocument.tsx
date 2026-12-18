@@ -404,7 +404,7 @@ const CvDocument: React.FC<CvDocumentProps> = ({
                                     <View style={s.hobbyDot}/>
                                     <Text style={s.hobbyName}>{lang === 'fr' ? 'Anglais' : 'English'}</Text>
                                 </View>
-                                <Text style={s.hobbyDesc}>TOEIC 710 (B2)</Text>
+                                <Text style={s.hobbyDesc}>TOEIC 825 (B2)</Text>
                             </View>
                         </View>
 

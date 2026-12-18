@@ -37,14 +37,14 @@
     "ville": "Eleu-Dit-Leauwette",
     "debut": "01/24",
     "fin": "09/28",
-    "description": "Développement, débogage et paramétrage de logiciels hospitaliers pour les clients (Java, Jakarta, Hibernate, Vaadin, PostgreSQL, Windows Server). Migration des applications de WildFly 18 à 26 et de Vaadin 7 à 23 ; passage en cours à WildFly 41, Vaadin 25 et Jakarta. Intégration d'une messagerie XMPP (Smack), de cartes interactives (Leaflet GeoJSON) et de moteurs de règles et d'optimisation (Drools, OptaPlanner). Développement et déploiement d'applications mobiles Android, en autonomie ou en binôme. Analyse de journaux et support technique aux utilisateurs par téléphone et par e-mail.",
-    "description_en": "Develop, debug and configure hospital software for clients (Java, Jakarta, Hibernate, Vaadin, PostgreSQL, Windows Server). Migrated applications from WildFly 18 to 26 and from Vaadin 7 to 23; now moving to WildFly 41, Vaadin 25 and Jakarta. Integrated XMPP messaging (Smack), interactive maps (Leaflet GeoJSON), and rules and optimization engines (Drools, OptaPlanner). Built and deployed Android mobile applications, working independently or in pairs. Analyze logs and provide technical support to users by phone and email.",
+    "description": "Développement, débogage et paramétrage de logiciels hospitaliers pour les clients (Java, Jakarta, Hibernate, Vaadin, PostgreSQL, Windows Server). Support technique en direct avec les clients hospitaliers, par téléphone et par e-mail : diagnostic à partir des journaux, puis livraison du correctif. Migration des applications de WildFly 18 à 26 et de Vaadin 7 à 23 ; passage en cours à WildFly 41, Vaadin 25 et Jakarta. Intégration d'une messagerie XMPP (Smack), de cartes interactives (Leaflet GeoJSON) et de moteurs de règles et d'optimisation (Drools, OptaPlanner). Développement et déploiement d'applications mobiles Android, en autonomie ou en binôme.",
+    "description_en": "Develop, debug and configure hospital software for clients (Java, Jakarta, Hibernate, Vaadin, PostgreSQL, Windows Server). Handle technical support directly with hospital clients by phone and email: diagnose issues from logs, then ship the fix. Migrated applications from WildFly 18 to 26 and from Vaadin 7 to 23; now moving to WildFly 41, Vaadin 25 and Jakarta. Integrated XMPP messaging (Smack), interactive maps (Leaflet GeoJSON), and rules and optimization engines (Drools, OptaPlanner). Built and deployed Android mobile applications, working independently or in pairs.",
     "bullets_en": [
       "Develop, debug and configure hospital software for clients (Java, Jakarta, Hibernate, Vaadin, PostgreSQL, Windows Server).",
+      "Handle technical support directly with hospital clients by phone and email: diagnose issues from logs, then ship the fix.",
       "Migrated applications from WildFly 18 to 26 and from Vaadin 7 to 23; now moving to WildFly 41, Vaadin 25 and Jakarta.",
       "Integrated XMPP messaging (Smack), interactive maps (Leaflet GeoJSON), and rules and optimization engines (Drools, OptaPlanner).",
-      "Built and deployed Android mobile applications, working independently or in pairs.",
-      "Analyze logs and provide technical support to users by phone and email."
+      "Built and deployed Android mobile applications, working independently or in pairs."
     ],
     "competences": [
       "43",
@@ -52,10 +52,10 @@
     ],
     "bullets": [
       "Développement, débogage et paramétrage de logiciels hospitaliers pour les clients (Java, Jakarta, Hibernate, Vaadin, PostgreSQL, Windows Server).",
+      "Support technique en direct avec les clients hospitaliers, par téléphone et par e-mail : diagnostic à partir des journaux, puis livraison du correctif.",
       "Migration des applications de WildFly 18 à 26 et de Vaadin 7 à 23 ; passage en cours à WildFly 41, Vaadin 25 et Jakarta.",
       "Intégration d'une messagerie XMPP (Smack), de cartes interactives (Leaflet GeoJSON) et de moteurs de règles et d'optimisation (Drools, OptaPlanner).",
-      "Développement et déploiement d'applications mobiles Android, en autonomie ou en binôme.",
-      "Analyse de journaux et support technique aux utilisateurs par téléphone et par e-mail."
+      "Développement et déploiement d'applications mobiles Android, en autonomie ou en binôme."
     ]
   },
   {

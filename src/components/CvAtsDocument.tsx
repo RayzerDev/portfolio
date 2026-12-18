@@ -289,7 +289,7 @@ export const CvAtsDocument: React.FC<CvAtsDocumentProps> = ({
         languages: 'Languages',
         interests: 'Interests',
         frLang: 'French (Native)',
-        enLang: 'English (TOEIC 710 · B2 Working Proficiency)',
+        enLang: 'English (TOEIC 825 · B2 Working Proficiency)',
         location: 'Nord-Pas-de-Calais, France',
         present: 'Present', expected: '(expected)',
     } : {
@@ -307,7 +307,7 @@ export const CvAtsDocument: React.FC<CvAtsDocumentProps> = ({
         languages: 'Langues',
         interests: 'Centres d\'intérêt',
         frLang: 'Français (Langue maternelle)',
-        enLang: 'Anglais (TOEIC 710 · Niveau B2 opérationnel)',
+        enLang: 'Anglais (TOEIC 825 · Niveau B2 opérationnel)',
         location: 'Nord-Pas-de-Calais, France',
         present: "Aujourd'hui", expected: '(prévu)',
     };
